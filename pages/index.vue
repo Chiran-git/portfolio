@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useHead } from '#imports';
 import heroRoadImage from '~/assets/images/hero-anime.webp';
-import portraitImage from '~/assets/images/portrait-anime.webp';
+import portraitImage from '~/assets/images/portrait-forest.webp';
 
 useHead({
   title: 'Chiranjeeb Gogoi - Software Engineer'
@@ -114,20 +114,20 @@ const skillPreviews = [
           <div class="anime-card anime-card-hover relative z-10 overflow-hidden rounded-[2rem]">
             <img
               :src="portraitImage"
-              alt="Portrait of Chiranjeeb Gogoi"
-              class="anime-photo h-[430px] w-full object-cover object-top sm:h-[520px]"
+              alt="Chiranjeeb Gogoi standing among tall forest trees"
+              class="anime-photo h-[430px] w-full object-cover object-bottom sm:h-[520px]"
             />
             <div class="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-anime-cyan/35 to-transparent"></div>
             <div class="flex items-center justify-between border-t-[3px] border-ink bg-[#171b4d] px-5 py-4 text-white">
-              <span class="font-display text-lg uppercase tracking-wide">Main character</span>
-              <span class="font-hand text-2xl font-bold">since 2017</span>
+              <span class="font-display text-base uppercase tracking-wide sm:text-lg">Main character</span>
+              <span class="font-hand text-xl font-bold sm:text-2xl">since 2017</span>
             </div>
           </div>
 
           <div class="tilt-sticker-reverse absolute -right-3 top-6 z-20 rounded-full border-[3px] border-ink bg-anime-amber px-4 py-2 font-display text-lg uppercase tracking-wide text-[#241a3f] shadow-anime-sm sm:-right-6">
             8+ years!
           </div>
-          <div class="absolute -left-5 bottom-24 z-20 hidden -rotate-12 sm:block">
+          <div class="absolute -left-16 top-24 z-20 hidden -rotate-12 sm:block">
             <span class="anime-burst animate-float text-5xl">BUILD!</span>
           </div>
 
