@@ -9,27 +9,31 @@ useHead({
 const educations = [
   {
     degree: 'Masters of Computer Application',
-    institution: 'Gauhati University',
+    institution: 'Girijananda Chowdhury Institute of Management and Technology under University of Gauhati',
     duration: '2012 – 2015',
+    result: '67.95%',
     description: 'Advanced studies in computer application with focus on software development, database management, and system analysis.'
   },
   {
     degree: 'Bachelor of Computer Application',
     institution: 'Sikkim Manipal University',
     duration: '2008 – 2011',
-    description: 'Fundamental education in computer science covering programming, data structures, and system design.'
+    result: '62.9%',
+    description: 'Computer Applications education covering programming, data structures, and system design.'
   },
   {
     degree: 'Higher Secondary (Science)',
     institution: 'Swadeshi Academy Junior College',
     duration: '2005 – 2007',
-    description: 'Science stream with focus on Physics, Chemistry, and Mathematics.'
+    result: '52.3%',
+    description: 'Science stream education.'
   },
   {
-    degree: 'All India Senior Secondary Examination',
+    degree: 'All India Secondary School Examination',
     institution: 'Guwahati Public School',
     duration: '1994 – 2004',
-    description: 'Primary and secondary education with strong foundation in science and mathematics.'
+    result: '74.2%',
+    description: 'Primary and secondary education with a strong academic foundation.'
   }
 ];
 </script>
@@ -76,6 +80,7 @@ const educations = [
                 <span class="anime-chip anime-chip-accent">{{ edu.duration }}</span>
                 <h3 class="mt-5 text-2xl leading-tight">{{ edu.degree }}</h3>
                 <p class="mt-2 font-hand text-3xl font-bold text-anime-pink">{{ edu.institution }}</p>
+                <p class="mt-3 text-xs font-extrabold uppercase tracking-widest text-muted">Score: {{ edu.result }}</p>
                 <p class="mt-4 text-sm font-semibold leading-relaxed text-muted">{{ edu.description }}</p>
               </div>
             </article>

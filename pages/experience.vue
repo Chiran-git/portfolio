@@ -8,91 +8,98 @@ useHead({
 
 const competencies = [
   {
-    title: 'Full-stack Web Development',
-    description: 'Expertise in Laravel, Vue.js, and MySQL to develop scalable applications.'
+    title: 'Frontend Engineering',
+    description: 'React, TypeScript, and JavaScript, with working knowledge of Vue.js, Quasar, Redux, and Pinia.'
+  },
+  {
+    title: 'Full-stack Development',
+    description: 'Laravel and Spring Boot experience, plus working knowledge of Node.js and Express.js.'
   },
   {
     title: 'Performance Optimization',
-    description: 'Efficiently optimizing database queries and backend processing.'
+    description: 'Lazy loading, code splitting, Core Web Vitals, responsive design, and large-dataset rendering.'
   },
   {
-    title: 'Agile Development',
-    description: 'Proficient in working with Agile teams and managing project sprints.'
+    title: 'Global Collaboration',
+    description: 'Experience with distributed product and engineering teams across Israel, the Netherlands, the United States, and India.'
   },
   {
-    title: 'Problem Solving',
-    description: 'Strong analytical skills to troubleshoot and debug applications.'
-  },
-  {
-    title: 'Version Control & CI/CD',
-    description: 'Git, Jira, and automated deployment pipelines.'
+    title: 'Cloud & Delivery',
+    description: 'AWS S3, CloudWatch, Docker, GitHub Actions, CI/CD, testing, and cross-browser compatibility.'
   }
 ];
 
 const experiences = [
   {
     company: 'Successive Digital',
+    location: 'Noida, Uttar Pradesh',
     role: 'Specialist Engineer',
     period: 'Jan 2024 – Present',
     description: [
-      'Working as a Vue.js and Laravel developer, building and optimizing web applications.',
-      'Enhancing performance, ensuring code scalability, and improving system architecture.',
-      'Collaborating with cross-functional teams to implement new features.'
+      'Develop enterprise-scale web application interfaces using React/Vue and TypeScript, focused on reusable components and maintainable UI architecture.',
+      'Collaborate with UX designers to deliver responsive, mobile-first interfaces.',
+      'Integrate REST APIs and implement application state management.',
+      'Contribute to application development involving Spring Boot, Express.js, MySQL, Redis, and MongoDB.'
     ],
-    technologies: ['Vue.js', 'Laravel', 'MySQL']
+    technologies: ['React', 'TypeScript', 'Vue.js', 'Spring Boot', 'Express.js', 'MySQL', 'Redis', 'MongoDB']
   },
   {
     company: 'CAE Inc.',
+    location: 'Pune, Maharashtra',
     role: 'Senior Software Engineer',
     period: 'Jan 2023 – Dec 2023',
     description: [
-      'Modified and added new features to an existing application using Laravel, MySQL, and AWS.',
-      'Implemented Redis caching to improve application performance.',
-      'Worked on cloud solutions for high availability and scalability.'
+      'Developed production-grade React applications and scalable UI modules using React and TypeScript for aviation professionals.',
+      'Worked on application responsiveness and cross-device compatibility.',
+      'Integrated APIs and collaborated with backend, DevOps, and QA teams.',
+      'Worked in AWS environments using S3 and CloudWatch.'
     ],
-    technologies: ['Laravel', 'MySQL', 'AWS', 'Redis']
+    technologies: ['React', 'TypeScript', 'AWS S3', 'CloudWatch']
   },
   {
     company: 'ValueFirst',
+    location: 'Gurugram, Haryana',
     role: 'Senior Software Engineer',
     period: 'Feb 2021 – Dec 2022',
     description: [
-      'Developed and maintained applications using Laravel, Redis, and MongoDB.',
-      'Implemented Laravel Echo Server and Laravel Supervisor for real-time messaging.',
-      'Optimized database queries and reduced API response times.'
+      'Built real-time, data-driven web applications using Vue.js for an enterprise communication platform.',
+      'Developed UI capabilities for communication workflows and integrated APIs.',
+      'Implemented real-time updates using frontend patterns aligned with the platform\'s messaging functionality.',
+      'Contributed to improvements in system responsiveness and user experience.'
     ],
-    technologies: ['Laravel', 'Redis', 'MongoDB', 'Laravel Echo Server']
+    technologies: ['Vue.js', 'Laravel', 'Redis', 'MongoDB', 'Laravel Echo Server']
   },
   {
     company: 'Ranium Systems Pvt Ltd',
+    location: 'Nagpur, Maharashtra',
     role: 'Software Engineer',
-    period: 'March 2019 – Nov 2020',
+    period: 'Mar 2019 – Nov 2020',
     description: [
-      'Built web applications using Laravel and Vue.js.',
-      'Customized Magento applications to enhance e-commerce functionality.',
-      'Developed APIs and integrated third-party services.'
+      'Developed web applications using Vue.js and Laravel.',
+      'Built dynamic UI components and integrated backend APIs.',
+      'Contributed to application performance and usability improvements.'
     ],
-    technologies: ['Laravel', 'Vue.js', 'Magento', 'API Development']
+    technologies: ['Vue.js', 'Laravel', 'API Development']
   },
   {
     company: 'Ekodus Technologies Pvt Ltd',
+    location: 'Guwahati, Assam',
     role: 'Software Developer, UI',
     period: 'Apr 2018 – Dec 2018',
     description: [
-      'Developed UI components and customized WordPress themes/templates.',
-      'Improved frontend performance and user experience.'
+      'Developed user interfaces and customized WordPress themes and templates.'
     ],
     technologies: ['WordPress', 'HTML', 'CSS', 'JavaScript']
   },
   {
     company: 'Shass Information and Quality Engineering Services',
+    location: 'Guwahati, Assam',
     role: 'Software Developer',
     period: 'Jan 2017 – Jan 2018',
     description: [
-      'Worked on in-house projects using Laravel and MySQL.',
-      'Designed and developed user-friendly interfaces and backend systems.'
+      'Worked on in-house web application projects using Laravel and MySQL.'
     ],
-    technologies: ['Laravel', 'MySQL', 'Frontend Development']
+    technologies: ['Laravel', 'MySQL']
   }
 ];
 </script>
@@ -103,7 +110,7 @@ const experiences = [
       title="Experience"
       eyebrow="The journey so far"
       action-word="BATTLE!"
-      description="With over 8 years of experience in software development, I have worked across domains, teams, and technologies. This is the professional arc so far."
+      description="With over 9 years of experience across aviation, agri-tech, and enterprise communication, I have worked with global teams and modern full-stack technologies. This is the professional arc so far."
     />
 
     <section class="section relative overflow-hidden bg-paper transition-colors duration-300">
@@ -112,13 +119,13 @@ const experiences = [
         <div v-scroll-reveal class="speech-bubble mx-auto max-w-5xl p-6 md:p-8">
           <span class="anime-kicker">Professional summary</span>
           <p class="mt-6 text-base font-semibold leading-relaxed text-muted md:text-lg">
-            A result-oriented Software Engineer with over 8 years of experience in application development,
-            specializing in backend and frontend technologies such as Laravel, PHP, Vue.js, and MySQL.
-            Adept at building scalable applications, optimizing performance, and implementing innovative
-            solutions to enhance user experience.
+            Full Stack Engineer with 9+ years of web development experience building and supporting applications
+            across aviation, agri-tech, and enterprise communication domains. Experienced in frontend engineering
+            with React, TypeScript, and JavaScript, with additional working knowledge of Vue.js and Quasar.
           </p>
           <p class="mt-4 text-base font-semibold leading-relaxed text-muted md:text-lg">
-            Proficient in Agile methodologies, Git version control, and cloud-based services like AWS.
+            Backend experience includes Laravel and Spring Boot, alongside knowledge of Node.js and Express.js,
+            REST API integration, SQL and NoSQL databases, performance optimization, and distributed team collaboration.
           </p>
         </div>
 
@@ -172,6 +179,7 @@ const experiences = [
                     <div>
                       <h3 class="text-2xl md:text-3xl">{{ exp.role }}</h3>
                       <p class="mt-2 font-hand text-3xl font-bold text-anime-pink">@ {{ exp.company }}</p>
+                      <p class="mt-1 text-xs font-extrabold uppercase tracking-widest text-muted">{{ exp.location }}</p>
                     </div>
                     <span class="anime-chip anime-chip-accent shrink-0">{{ exp.period }}</span>
                   </div>
