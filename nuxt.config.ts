@@ -28,6 +28,13 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
+  routeRules: {
+    '/hi': { redirect: { to: '/', statusCode: 301 } },
+    '/hi/**': { redirect: { to: '/**', statusCode: 301 } },
+    '/as': { redirect: { to: '/', statusCode: 301 } },
+    '/as/**': { redirect: { to: '/**', statusCode: 301 } }
+  },
+
   colorMode: {
     preference: 'light',
     fallback: 'light',
