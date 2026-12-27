@@ -7,6 +7,11 @@ useHead({
   title: 'Projects - Chiranjeeb Gogoi'
 });
 
+interface ProjectLink {
+  label: string;
+  url: string;
+}
+
 interface Project {
   id: number;
   name: string;
@@ -16,56 +21,65 @@ interface Project {
   description: string;
   technologies: string[];
   role: string;
+  period?: string;
   features: string[];
+  links?: ProjectLink[];
 }
 
 const projects: Project[] = [
   {
     id: 1,
-    name: 'RosterBuster',
-    action: 'PARSE!',
-    artClass: 'bg-gradient-to-br from-anime-amber to-anime-rose',
-    actionTextClass: 'text-[#241a3f]',
-    description: 'An airline crew scheduling application for parsing rosters and providing notifications to flight crew members.',
-    technologies: ['Laravel', 'MySQL', 'AWS S3', 'CloudWatch', 'Vue.js'],
-    role: 'Full Stack Developer',
+    name: 'Agriculture Trial Management System',
+    action: 'GROW!',
+    artClass: 'bg-gradient-to-br from-anime-emerald to-anime-cyan',
+    actionTextClass: 'text-white',
+    description: 'Enterprise agriculture platform for managing field trials and crop experiments, used by distributed teams. Supports map-based management of blocks, plots, and fields.',
+    technologies: ['React.js', 'TypeScript', 'PostgreSQL', 'Spring Boot', 'AWS Athena'],
+    role: 'React Frontend Contributor',
     features: [
-      'Implemented a robust parsing system for various airline roster formats',
-      'Built a real-time notification system for schedule changes',
-      'Developed a responsive UI for mobile and desktop devices',
-      'Integrated with various airline APIs for live flight data'
+      'Developed interactive map-based UI for agricultural plot management',
+      'Worked on large-scale data rendering and visualization',
+      'Developed dynamic forms and dashboards for tracking trial information'
+    ],
+    links: [
+      { label: 'Open project', url: 'https://rmp.live.agmatix.com' },
+      { label: 'Watch demo', url: 'https://youtu.be/RugoEgbOmgU?si=amfYDLH3L4qpmq8d' }
     ]
   },
   {
     id: 2,
-    name: 'Surbo Chat',
-    action: 'PING!',
-    artClass: 'bg-gradient-to-br from-anime-pink to-anime-violet',
-    actionTextClass: 'text-white',
-    description: 'A real-time messaging platform with advanced features for team collaboration.',
-    technologies: ['Laravel', 'MySQL', 'Laravel Echo Server', 'Redis', 'MongoDB'],
-    role: 'Backend Developer',
+    name: 'RosterBuster',
+    action: 'PARSE!',
+    artClass: 'bg-gradient-to-br from-anime-amber to-anime-rose',
+    actionTextClass: 'text-[#241a3f]',
+    description: 'Aviation crew scheduling and roster-management product that parses airline rosters and presents duties in a user-friendly format, with calendar and duty-change notification features.',
+    technologies: ['React', 'Laravel', 'MySQL', 'AWS S3', 'AWS CloudWatch'],
+    role: 'Full Stack Developer, frontend-focused',
     features: [
-      'Built a scalable backend architecture for handling thousands of concurrent users',
-      'Implemented real-time messaging using WebSockets',
-      'Developed APIs for mobile and web applications',
-      'Designed a caching strategy that improved performance by 40%'
+      'Developed React-based UI modules for roster visualization and scheduling',
+      'Worked on usability and mobile responsiveness',
+      'Integrated backend APIs and AWS services'
+    ],
+    links: [
+      { label: 'Open app listing', url: 'https://apps.apple.com/us/app/rosterbuster-crew-app/id1035558169' }
     ]
   },
   {
     id: 3,
-    name: 'Empeq POC',
-    action: 'DATA!',
-    artClass: 'bg-gradient-to-br from-anime-cyan to-anime-indigo',
+    name: 'Surbo Chat',
+    action: 'PING!',
+    artClass: 'bg-gradient-to-br from-anime-pink to-anime-violet',
     actionTextClass: 'text-white',
-    description: 'A financial platform for managing organizational funds and assets with detailed analytics.',
-    technologies: ['Laravel', 'MySQL', 'Vue.js'],
-    role: 'Full Stack Developer',
+    description: 'Organizational chat application supporting communication among users within an organization, with chat-history archives and Google Calendar event integration.',
+    technologies: ['Laravel', 'MySQL', 'Laravel Echo Server', 'Laravel Horizon', 'Redis', 'MongoDB', 'Vue.js'],
+    role: 'Backend Developer',
+    period: 'Apr 2021 – Dec 2022',
     features: [
-      'Developed a comprehensive financial dashboard with real-time analytics',
-      'Implemented secure authentication and authorization systems',
-      'Built custom reporting tools for financial data visualization',
-      'Integrated with multiple payment gateways and financial services'
+      'Contributed to backend functionality and integrations supporting the chat platform',
+      'Worked with real-time messaging infrastructure and data stores used by the application'
+    ],
+    links: [
+      { label: 'Open project', url: 'https://chat.surbo.io' }
     ]
   }
 ];
@@ -149,7 +163,7 @@ onBeforeUnmount(() => {
       title="Projects"
       eyebrow="Quest files"
       action-word="ACTION!"
-      description="Enterprise applications, scalable platforms, real-time systems, and production problem solving. Open a quest file to inspect the mission details."
+      description="Enterprise agri-tech platforms, aviation roster systems, real-time communication products, and production problem solving. Open a quest file to inspect the mission details."
     />
 
     <section class="section relative overflow-hidden bg-paper transition-colors duration-300">
@@ -180,7 +194,7 @@ onBeforeUnmount(() => {
             </div>
 
             <div class="p-6">
-              <h2 class="text-2xl sm:text-3xl">{{ project.name }}</h2>
+              <h2 class="text-2xl">{{ project.name }}</h2>
               <p class="mt-3 min-h-20 text-sm font-semibold leading-relaxed text-muted">
                 {{ project.description }}
               </p>
@@ -194,7 +208,7 @@ onBeforeUnmount(() => {
                 </span>
               </div>
 
-              <div class="mt-6 flex items-center justify-between gap-4 border-t-2 border-dashed border-ink pt-4">
+              <div class="mt-6 flex flex-col gap-2 border-t-2 border-dashed border-ink pt-4">
                 <span class="text-xs font-extrabold uppercase tracking-widest text-muted">{{ project.role }}</span>
                 <span class="font-display text-sm uppercase tracking-wide text-anime-pink">Open quest →</span>
               </div>
@@ -267,6 +281,25 @@ onBeforeUnmount(() => {
 
               <h3 class="mt-8 text-2xl">Role</h3>
               <p class="mt-3 font-hand text-3xl font-bold text-anime-pink">{{ selectedProject.role }}</p>
+              <p v-if="selectedProject.period" class="mt-2 text-xs font-extrabold uppercase tracking-widest text-muted">
+                {{ selectedProject.period }}
+              </p>
+
+              <div v-if="selectedProject.links?.length" class="mt-8">
+                <h3 class="text-2xl">Mission links</h3>
+                <div class="mt-4 flex flex-wrap gap-3">
+                  <a
+                    v-for="link in selectedProject.links"
+                    :key="link.url"
+                    :href="link.url"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-outline px-4 py-2 text-xs"
+                  >
+                    {{ link.label }} ↗
+                  </a>
+                </div>
+              </div>
             </section>
           </div>
 
