@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref, watch } from 'vue';
+import { nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { useHead } from '#imports';
 import PageHeader from '@/components/PageHeader.vue';
 
@@ -71,31 +71,75 @@ const projects: Project[] = [
 ];
 
 const selectedProject = ref<Project | null>(null);
+const dialogRef = ref<HTMLElement | null>(null);
+const initialCloseButtonRef = ref<HTMLButtonElement | null>(null);
+let previouslyFocusedElement: HTMLElement | null = null;
 
-const showProjectDetails = (project: Project) => {
+const focusableSelector = 'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+const getFocusableElements = () => {
+  if (!dialogRef.value) {
+    return [];
+  }
+
+  return Array.from(dialogRef.value.querySelectorAll<HTMLElement>(focusableSelector));
+};
+
+const showProjectDetails = async (project: Project) => {
+  previouslyFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   selectedProject.value = project;
+  await nextTick();
+  initialCloseButtonRef.value?.focus();
 };
 
 const closeProjectDetails = () => {
   selectedProject.value = null;
+  nextTick(() => {
+    previouslyFocusedElement?.focus();
+  });
 };
 
-const closeOnEscape = (event: KeyboardEvent) => {
+const handleDialogKeydown = (event: KeyboardEvent) => {
   if (event.key === 'Escape') {
     closeProjectDetails();
+    return;
+  }
+
+  if (event.key !== 'Tab' || !dialogRef.value) {
+    return;
+  }
+
+  const focusableElements = getFocusableElements();
+  if (focusableElements.length === 0) {
+    event.preventDefault();
+    return;
+  }
+
+  const firstElement = focusableElements[0];
+  const lastElement = focusableElements[focusableElements.length - 1];
+
+  if (!dialogRef.value.contains(document.activeElement)) {
+    event.preventDefault();
+    firstElement.focus();
+  } else if (event.shiftKey && document.activeElement === firstElement) {
+    event.preventDefault();
+    lastElement.focus();
+  } else if (!event.shiftKey && document.activeElement === lastElement) {
+    event.preventDefault();
+    firstElement.focus();
   }
 };
 
 watch(selectedProject, (project) => {
   if (project) {
-    window.addEventListener('keydown', closeOnEscape);
+    window.addEventListener('keydown', handleDialogKeydown);
   } else {
-    window.removeEventListener('keydown', closeOnEscape);
+    window.removeEventListener('keydown', handleDialogKeydown);
   }
 });
 
 onBeforeUnmount(() => {
-  window.removeEventListener('keydown', closeOnEscape);
+  window.removeEventListener('keydown', handleDialogKeydown);
 });
 </script>
 
@@ -163,9 +207,11 @@ onBeforeUnmount(() => {
       @click.self="closeProjectDetails"
     >
       <article
+        ref="dialogRef"
         class="manga-panel max-h-[90vh] w-full max-w-4xl overflow-y-auto"
         role="dialog"
         aria-modal="true"
+        tabindex="-1"
         :aria-labelledby="`project-${selectedProject.id}-title`"
       >
         <div class="relative flex min-h-40 items-center justify-center overflow-hidden border-b-[3px] border-ink px-6 py-10" :class="selectedProject.artClass">
@@ -177,6 +223,7 @@ onBeforeUnmount(() => {
             </h2>
           </div>
           <button
+            ref="initialCloseButtonRef"
             type="button"
             class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center border-2 border-ink bg-panel text-ink shadow-manga-sm transition-transform hover:-rotate-6"
             aria-label="Close project details"
