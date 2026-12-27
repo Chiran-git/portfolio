@@ -165,7 +165,7 @@ onBeforeUnmount(() => {
             tabindex="0"
             :aria-label="`View details for ${project.name}`"
             @click="showProjectDetails(project)"
-            @keydown.enter="showProjectDetails(project)"
+            @keydown.enter.prevent="showProjectDetails(project)"
             @keydown.space.prevent="showProjectDetails(project)"
           >
             <div class="relative flex h-48 items-center justify-center overflow-hidden border-b-[3px] border-ink" :class="project.artClass">
