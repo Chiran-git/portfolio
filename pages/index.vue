@@ -124,10 +124,10 @@ const skillPreviews = [
             </div>
           </div>
 
-          <div class="tilt-sticker-reverse absolute -right-3 top-6 rounded-full border-[3px] border-ink bg-anime-amber px-4 py-2 font-display text-lg uppercase tracking-wide text-[#241a3f] shadow-anime-sm sm:-right-6">
+          <div class="tilt-sticker-reverse absolute -right-3 top-6 z-20 rounded-full border-[3px] border-ink bg-anime-amber px-4 py-2 font-display text-lg uppercase tracking-wide text-[#241a3f] shadow-anime-sm sm:-right-6">
             8+ years!
           </div>
-          <div class="absolute -left-5 bottom-24 hidden -rotate-12 sm:block">
+          <div class="absolute -left-5 bottom-24 z-20 hidden -rotate-12 sm:block">
             <span class="anime-burst animate-float text-5xl">BUILD!</span>
           </div>
 
