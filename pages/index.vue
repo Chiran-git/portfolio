@@ -4,54 +4,54 @@ import heroRoadImage from '~/assets/images/hero-anime.webp';
 import portraitImage from '~/assets/images/portrait-forest.webp';
 
 useHead({
-  title: 'Chiranjeeb Gogoi - Software Engineer'
+  title: 'Chiranjeeb Gogoi - Full Stack Engineer'
 });
 
 const heroStats = [
-  { value: '8+', label: 'Years building' },
-  { value: 'Full', label: 'Stack range' },
+  { value: '9+', label: 'Years building' },
+  { value: 'React', label: 'Frontend focus' },
   { value: 'AWS', label: 'Cloud ready' }
 ];
 
 const summaryPanels = [
   {
-    title: 'Scalable systems',
-    text: 'A result-oriented Software Engineer with over 8 years of experience in application development, specializing in backend and frontend technologies such as Laravel, PHP, Vue.js, and MySQL.'
+    title: 'Frontend engineering',
+    text: 'Full Stack Engineer with 9+ years of experience across aviation, agri-tech, and enterprise communication, specializing in React, TypeScript, and JavaScript.'
   },
   {
-    title: 'Cloud & collaboration',
-    text: 'Proficient in Agile methodologies, Git version control, and cloud-based services like AWS, with a focus on performance and reliable delivery.'
+    title: 'Full-stack systems',
+    text: 'Backend experience across Laravel and Spring Boot, with working knowledge of Node.js, Express.js, SQL and NoSQL databases, Redis caching, and REST API integration.'
   },
   {
-    title: 'Craftsmanship',
-    text: 'Dedicated to writing clean, maintainable, and testable code while mentoring developers and contributing to architectural decisions.'
+    title: 'Performance & teams',
+    text: 'Focused on responsive interfaces, lazy loading, code splitting, Core Web Vitals, large-dataset rendering, and collaboration with distributed global teams.'
   }
 ];
 
 const skillPreviews = [
   {
-    title: 'Backend',
-    action: 'SURGE!',
-    artClass: 'bg-gradient-to-br from-anime-pink to-anime-violet',
-    burstClass: 'text-white',
-    items: ['Laravel', 'PHP', 'Spring Boot'],
-    description: 'APIs, databases, caching, authentication, and application architecture.'
-  },
-  {
     title: 'Frontend',
     action: 'FLASH!',
     artClass: 'bg-gradient-to-br from-anime-amber to-anime-rose',
     burstClass: 'text-[#241a3f]',
-    items: ['Vue.js', 'JavaScript', 'HTML/CSS'],
-    description: 'Responsive interfaces, reusable components, and thoughtful user experiences.'
+    items: ['React.js', 'TypeScript', 'JavaScript'],
+    description: 'Reusable components, state management, responsive interfaces, and performance-focused user experiences.'
   },
   {
-    title: 'Tools',
+    title: 'Backend',
+    action: 'SURGE!',
+    artClass: 'bg-gradient-to-br from-anime-pink to-anime-violet',
+    burstClass: 'text-white',
+    items: ['Laravel', 'Spring Boot', 'Node.js'],
+    description: 'REST APIs, SQL and NoSQL databases, caching, authentication, and application architecture.'
+  },
+  {
+    title: 'Cloud & quality',
     action: 'BOOST!',
     artClass: 'bg-gradient-to-br from-anime-cyan to-anime-indigo',
     burstClass: 'text-white',
-    items: ['Git', 'AWS', 'Jira'],
-    description: 'Version control, cloud platforms, delivery pipelines, and Agile workflows.'
+    items: ['AWS', 'Docker', 'Playwright'],
+    description: 'Cloud services, CI/CD, testing, debugging, and reliable cross-browser delivery.'
   }
 ];
 </script>
@@ -74,13 +74,13 @@ const skillPreviews = [
             <span class="mt-2 block text-anime-pink">Chiranjeeb Gogoi</span>
           </h1>
           <p class="mt-5 font-hand text-4xl font-bold text-ink md:text-5xl">
-            Software Engineer, full-stack problem solver
+            Full Stack Engineer, building responsive web applications
           </p>
 
           <div class="speech-bubble mt-9 max-w-2xl p-6">
             <p class="text-base font-semibold leading-relaxed text-muted md:text-lg">
-              A result-oriented Software Engineer with over 8 years of experience in application development,
-              specializing in backend and frontend technologies.
+              Full Stack Engineer with 9+ years of experience building web applications across aviation,
+              agri-tech, and enterprise communication domains.
             </p>
           </div>
 
@@ -125,7 +125,7 @@ const skillPreviews = [
           </div>
 
           <div class="tilt-sticker-reverse absolute -right-3 top-6 z-20 rounded-full border-[3px] border-ink bg-anime-amber px-4 py-2 font-display text-lg uppercase tracking-wide text-[#241a3f] shadow-anime-sm sm:-right-6">
-            8+ years!
+            9+ years!
           </div>
           <div class="absolute -left-16 top-24 z-20 hidden -rotate-12 sm:block">
             <span class="anime-burst animate-float text-5xl">BUILD!</span>
@@ -220,8 +220,8 @@ const skillPreviews = [
           Ready for the next episode?
         </h2>
         <p class="mx-auto mt-5 max-w-2xl text-base font-semibold leading-relaxed text-white/90 md:text-lg">
-          Interested in working together? Reach out for collaborations, difficult backend puzzles,
-          Vue.js interfaces, or just a friendly hello.
+          Interested in working together? Reach out for collaborations, difficult full-stack puzzles,
+          high-performance frontend interfaces, or just a friendly hello.
         </p>
         <div class="mt-9 flex flex-wrap justify-center gap-4">
           <NuxtLink to="/contact" class="btn btn-secondary">

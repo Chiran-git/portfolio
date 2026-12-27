@@ -24,11 +24,11 @@ export default defineNuxtConfig({
       htmlAttrs: {
         lang: 'en'
       },
-      title: 'Chiranjeeb Gogoi - Software Engineer',
+      title: 'Chiranjeeb Gogoi - Full Stack Engineer',
       meta: [
         {
           name: 'description',
-          content: 'Portfolio of Chiranjeeb Gogoi, a full-stack software engineer specializing in Laravel, Vue.js, PHP, and MySQL.'
+          content: 'Portfolio of Chiranjeeb Gogoi, a Full Stack Engineer with 9+ years of experience in React, TypeScript, Laravel, Spring Boot, and cloud platforms.'
         }
       ],
       link: [

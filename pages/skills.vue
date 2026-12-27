@@ -23,76 +23,92 @@ interface CoreSkillSection {
 
 const coreSkillSections: CoreSkillSection[] = [
   {
-    title: 'Backend Development',
-    shortTitle: 'Backend',
-    action: 'SERVER!',
-    accentClass: 'bg-gradient-to-br from-anime-pink to-anime-violet',
-    description: 'My core expertise lies in Laravel and PHP, where I have built numerous scalable applications. I have extensive experience with database systems including MySQL and MongoDB, along with performance optimization through Redis caching.',
-    features: [
-      'RESTful API development',
-      'Database query optimization',
-      'Caching strategies',
-      'Authentication and authorization'
-    ],
-    skills: [
-      { name: 'Laravel', level: 90 },
-      { name: 'PHP', level: 95 },
-      { name: 'MySQL', level: 85 },
-      { name: 'MongoDB', level: 80 },
-      { name: 'Redis', level: 75 },
-      { name: 'Spring Boot', level: 50 },
-      { name: 'Java', level: 50 }
-    ]
-  },
-  {
     title: 'Frontend Development',
     shortTitle: 'Frontend',
     action: 'SPARK!',
     accentClass: 'bg-gradient-to-br from-anime-cyan to-anime-indigo',
-    description: 'I specialize in Vue.js for building dynamic and responsive user interfaces. My experience ranges from creating custom components to managing complex application state and integrating with RESTful APIs.',
+    description: 'My primary focus is frontend engineering with React, TypeScript, and JavaScript. I also contribute to Vue.js and Quasar projects, building reusable components, managing application state, and optimizing responsive interfaces.',
     features: [
-      'Vue.js component development',
-      'Responsive web design',
-      'UI/UX implementation',
-      'API integration'
+      'React component architecture',
+      'TypeScript application development',
+      'State management with Redux and Pinia',
+      'Responsive, mobile-first UI development',
+      'Large-dataset rendering',
+      'REST API integration'
     ],
     skills: [
-      { name: 'Vue.js', level: 90 },
-      { name: 'JavaScript', level: 88 },
-      { name: 'HTML', level: 95 },
-      { name: 'CSS', level: 85 }
+      { name: 'React.js', level: 92 },
+      { name: 'TypeScript', level: 88 },
+      { name: 'JavaScript', level: 92 },
+      { name: 'Redux', level: 82 },
+      { name: 'Vue.js', level: 78 },
+      { name: 'HTML5', level: 95 },
+      { name: 'CSS3', level: 88 }
+    ]
+  },
+  {
+    title: 'Backend & APIs',
+    shortTitle: 'Backend',
+    action: 'SERVER!',
+    accentClass: 'bg-gradient-to-br from-anime-pink to-anime-violet',
+    description: 'My backend experience includes Laravel and Spring Boot, with working knowledge of Node.js and Express.js. I integrate REST APIs and work across SQL and NoSQL databases, caching, and application services.',
+    features: [
+      'REST API development and integration',
+      'SQL and NoSQL data access',
+      'Redis caching strategies',
+      'Authentication and authorization',
+      'Backend-for-frontend collaboration',
+      'Performance-aware API design'
+    ],
+    skills: [
+      { name: 'Laravel', level: 85 },
+      { name: 'PHP', level: 82 },
+      { name: 'Spring Boot', level: 70 },
+      { name: 'Node.js', level: 68 },
+      { name: 'Express.js', level: 66 },
+      { name: 'MySQL', level: 84 },
+      { name: 'PostgreSQL', level: 76 },
+      { name: 'MongoDB', level: 74 },
+      { name: 'Redis', level: 72 }
     ]
   }
 ];
 
 const supportGroups = [
   {
-    title: 'Tools & Platforms',
+    title: 'Cloud & DevOps',
     action: 'GEAR!',
     accentClass: 'bg-gradient-to-br from-anime-amber to-anime-rose',
     skills: [
-      { name: 'Git', level: 90 },
-      { name: 'Jira', level: 85 },
-      { name: 'AWS', level: 75 },
-      { name: 'Laravel Echo Server', level: 80 },
-      { name: 'Laravel Horizon', level: 80 }
+      { name: 'AWS S3', level: 80 },
+      { name: 'AWS CloudWatch', level: 75 },
+      { name: 'Docker', level: 70 },
+      { name: 'GitHub Actions', level: 75 },
+      { name: 'CI/CD', level: 78 }
     ]
   },
   {
-    title: 'Testing & Deployment',
+    title: 'Performance & Quality',
     action: 'SHIP!',
     accentClass: 'bg-gradient-to-br from-anime-emerald to-anime-cyan',
     skills: [
-      { name: 'PHP Unit Testing', level: 85 },
-      { name: 'CI/CD Pipelines', level: 80 }
+      { name: 'Lazy loading', level: 85 },
+      { name: 'Code splitting', level: 82 },
+      { name: 'Core Web Vitals', level: 84 },
+      { name: 'Jest', level: 78 },
+      { name: 'Playwright', level: 72 }
     ]
   },
   {
-    title: 'Others',
+    title: 'Build & Collaboration',
     action: 'EXTRA!',
     accentClass: 'bg-gradient-to-br from-anime-violet to-anime-pink',
     skills: [
-      { name: 'Node.js', level: 80 }
+      { name: 'Git', level: 92 },
+      { name: 'Webpack', level: 82 },
+      { name: 'npm', level: 90 },
+      { name: 'GitHub Copilot', level: 80 },
+      { name: 'Claude', level: 78 }
     ]
   }
 ];
@@ -104,7 +120,7 @@ const supportGroups = [
       title="Skills"
       eyebrow="Ability scan"
       action-word="LEVEL UP!"
-      description="Over 8 years of experience across backend systems, frontend interfaces, cloud platforms, and delivery workflows. Here is the full technical arsenal."
+      description="Over 9 years of experience across frontend engineering, backend APIs, cloud platforms, performance optimization, and delivery workflows. Here is the full technical arsenal."
     />
 
     <section
