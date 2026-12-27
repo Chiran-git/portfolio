@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue';
 import { Moon, Sun } from 'lucide-vue-next';
 import { useColorMode, useRoute } from '#imports';
-import portraitImage from '~/assets/images/portrait-manga.webp';
+import portraitImage from '~/assets/images/portrait-anime.webp';
 
 const route = useRoute();
 const colorMode = useColorMode();
@@ -41,16 +41,17 @@ const closeMenu = () => {
 </script>
 
 <template>
-  <nav class="sticky top-0 z-50 border-b-[3px] border-ink bg-paper/95 backdrop-blur transition-colors duration-300">
-    <div class="container">
+  <nav class="sticky top-0 z-50 border-b-[3px] border-ink bg-paper/95 backdrop-blur-xl transition-colors duration-300">
+    <div class="pointer-events-none absolute inset-0 starscape-bg opacity-20"></div>
+    <div class="container relative">
       <div class="flex h-20 items-center justify-between gap-4">
         <NuxtLink to="/" class="group flex min-w-0 items-center gap-3" @click="closeMenu">
-          <span class="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-[3px] border-ink bg-panel shadow-manga-sm transition-transform duration-200 group-hover:-rotate-6">
-            <img :src="portraitImage" alt="Chiranjeeb Gogoi" class="h-full w-full object-cover manga-photo" />
+          <span class="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-[3px] border-ink bg-panel shadow-anime-sm transition-transform duration-200 group-hover:-rotate-6">
+            <img :src="portraitImage" alt="Chiranjeeb Gogoi" class="h-full w-full object-cover anime-photo" />
           </span>
           <span class="min-w-0">
-            <span class="block font-display text-2xl uppercase leading-none tracking-wide text-ink">Chiranjeeb</span>
-            <span class="mt-1 block text-[10px] font-extrabold uppercase tracking-[0.28em] text-muted">Ink &amp; Code</span>
+            <span class="block font-display text-xl uppercase leading-none tracking-normal text-ink">Chiranjeeb</span>
+            <span class="mt-1 block text-[10px] font-extrabold uppercase tracking-[0.28em] text-muted">Anime &amp; Code</span>
           </span>
         </NuxtLink>
 
@@ -59,10 +60,10 @@ const closeMenu = () => {
             v-for="item in navItems"
             :key="item.to"
             :to="item.to"
-            class="border-2 px-3 py-2 font-display text-lg uppercase tracking-wide transition-all duration-150"
+            class="rounded-full border-2 px-3 py-2 font-display text-[11px] uppercase tracking-wide transition-all duration-150"
             :class="isActive(item.to)
-              ? '-rotate-1 border-ink bg-manga-yellow text-[#171717] shadow-manga-sm'
-              : 'border-transparent text-muted hover:-translate-y-0.5 hover:border-ink hover:bg-panel hover:text-ink hover:shadow-manga-sm'"
+              ? '-rotate-1 border-ink bg-anime-amber text-[#241a3f] shadow-anime-sm'
+              : 'border-transparent text-muted hover:-translate-y-0.5 hover:border-ink hover:bg-panel hover:text-ink hover:shadow-anime-sm'"
           >
             {{ item.label }}
           </NuxtLink>
@@ -71,12 +72,12 @@ const closeMenu = () => {
         <div class="hidden items-center gap-3 lg:flex">
           <button
             type="button"
-            class="flex h-10 w-[4.5rem] items-center border-2 border-ink bg-panel p-1 shadow-manga-sm transition-all duration-150 hover:-translate-y-0.5"
+            class="flex h-10 w-[4.5rem] items-center rounded-full border-2 border-ink bg-panel p-1 shadow-anime-sm transition-all duration-150 hover:-translate-y-0.5"
             :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
             @click="toggleTheme"
           >
             <span
-              class="flex h-7 w-7 items-center justify-center border-2 border-ink bg-manga-yellow text-[#171717] transition-transform duration-200"
+              class="flex h-7 w-7 items-center justify-center rounded-full border-2 border-ink bg-anime-amber text-[#241a3f] transition-transform duration-200"
               :class="isDark ? 'translate-x-8' : 'translate-x-0'"
             >
               <Sun v-if="isDark" class="h-4 w-4" />
@@ -88,7 +89,7 @@ const closeMenu = () => {
         <div class="flex items-center gap-2 lg:hidden">
           <button
             type="button"
-            class="flex h-10 w-10 items-center justify-center border-2 border-ink bg-panel text-ink shadow-manga-sm"
+            class="flex h-10 w-10 items-center justify-center rounded-2xl border-2 border-ink bg-panel text-ink shadow-anime-sm"
             :aria-label="isDark ? 'Switch to light mode' : 'Switch to dark mode'"
             @click="toggleTheme"
           >
@@ -97,7 +98,7 @@ const closeMenu = () => {
           </button>
           <button
             type="button"
-            class="flex h-10 w-10 items-center justify-center border-2 border-ink bg-manga-red text-white shadow-manga-sm"
+            class="flex h-10 w-10 items-center justify-center rounded-2xl border-2 border-ink bg-anime-pink text-white shadow-anime-sm"
             :aria-expanded="isMenuOpen"
             aria-label="Toggle navigation menu"
             @click="toggleMenu"
@@ -113,18 +114,18 @@ const closeMenu = () => {
       </div>
     </div>
 
-    <div v-if="isMenuOpen" class="max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain border-t-[3px] border-ink bg-panel lg:hidden">
+    <div v-if="isMenuOpen" class="relative max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain border-t-[3px] border-ink bg-panel lg:hidden">
       <div class="container grid gap-3 py-5">
         <NuxtLink
           v-for="(item, index) in navItems"
           :key="item.to"
           :to="item.to"
-          class="border-2 px-4 py-3 font-display text-2xl uppercase tracking-wide transition-all duration-150"
+          class="rounded-2xl border-2 px-4 py-3 font-display text-lg uppercase tracking-wide transition-all duration-150"
           :class="[
             index % 2 === 0 ? '-rotate-1' : 'rotate-1',
             isActive(item.to)
-              ? 'border-ink bg-manga-yellow text-[#171717] shadow-manga-sm'
-              : 'border-ink bg-paper text-ink shadow-manga-sm hover:bg-manga-yellow hover:text-[#171717]'
+              ? 'border-ink bg-anime-amber text-[#241a3f] shadow-anime-sm'
+              : 'border-ink bg-paper text-ink shadow-anime-sm hover:bg-anime-amber hover:text-[#241a3f]'
           ]"
           @click="closeMenu"
         >

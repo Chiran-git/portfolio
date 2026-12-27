@@ -24,8 +24,8 @@ const projects: Project[] = [
     id: 1,
     name: 'RosterBuster',
     action: 'PARSE!',
-    artClass: 'bg-manga-yellow',
-    actionTextClass: 'text-manga-red',
+    artClass: 'bg-gradient-to-br from-anime-amber to-anime-rose',
+    actionTextClass: 'text-[#241a3f]',
     description: 'An airline crew scheduling application for parsing rosters and providing notifications to flight crew members.',
     technologies: ['Laravel', 'MySQL', 'AWS S3', 'CloudWatch', 'Vue.js'],
     role: 'Full Stack Developer',
@@ -40,7 +40,7 @@ const projects: Project[] = [
     id: 2,
     name: 'Surbo Chat',
     action: 'PING!',
-    artClass: 'bg-manga-red',
+    artClass: 'bg-gradient-to-br from-anime-pink to-anime-violet',
     actionTextClass: 'text-white',
     description: 'A real-time messaging platform with advanced features for team collaboration.',
     technologies: ['Laravel', 'MySQL', 'Laravel Echo Server', 'Redis', 'MongoDB'],
@@ -56,7 +56,7 @@ const projects: Project[] = [
     id: 3,
     name: 'Empeq POC',
     action: 'DATA!',
-    artClass: 'bg-manga-blue',
+    artClass: 'bg-gradient-to-br from-anime-cyan to-anime-indigo',
     actionTextClass: 'text-white',
     description: 'A financial platform for managing organizational funds and assets with detailed analytics.',
     technologies: ['Laravel', 'MySQL', 'Vue.js'],
@@ -147,18 +147,20 @@ onBeforeUnmount(() => {
   <div>
     <PageHeader
       title="Projects"
-      eyebrow="Mission files"
+      eyebrow="Quest files"
       action-word="ACTION!"
-      description="Enterprise applications, scalable platforms, real-time systems, and production problem solving. Open a case file to inspect the mission details."
+      description="Enterprise applications, scalable platforms, real-time systems, and production problem solving. Open a quest file to inspect the mission details."
     />
 
-    <section class="section bg-paper transition-colors duration-300">
-      <div class="container">
+    <section class="section relative overflow-hidden bg-paper transition-colors duration-300">
+      <div class="pointer-events-none absolute inset-0 aurora-bg opacity-70"></div>
+      <div class="container relative">
         <div class="grid gap-9 md:grid-cols-2 xl:grid-cols-3">
           <article
-            v-for="project in projects"
+            v-for="(project, index) in projects"
             :key="project.id"
-            class="manga-panel manga-panel-hover cursor-pointer overflow-hidden focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-manga-yellow"
+            v-scroll-reveal="index * 100"
+            class="anime-card anime-card-hover cursor-pointer overflow-hidden focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-anime-amber"
             role="button"
             tabindex="0"
             :aria-label="`View details for ${project.name}`"
@@ -167,33 +169,34 @@ onBeforeUnmount(() => {
             @keydown.space.prevent="showProjectDetails(project)"
           >
             <div class="relative flex h-48 items-center justify-center overflow-hidden border-b-[3px] border-ink" :class="project.artClass">
-              <div class="absolute inset-0 speedlines-bg opacity-30"></div>
-              <div class="absolute -left-10 top-5 h-24 w-24 rotate-45 border-[3px] border-ink opacity-30"></div>
+              <div class="absolute inset-0 motionlines-bg opacity-30"></div>
+              <div class="absolute -left-10 top-5 h-24 w-24 rotate-45 rounded-3xl border-[3px] border-ink opacity-30"></div>
               <div class="absolute -bottom-12 -right-8 h-32 w-32 rounded-full border-[3px] border-ink opacity-30"></div>
-              <span class="absolute left-4 top-4 border-2 border-ink bg-panel px-2 py-1 font-display text-sm uppercase tracking-wide text-ink shadow-manga-sm">
-                File 0{{ project.id }}
+              <span class="absolute left-4 top-4 rounded-full border-2 border-ink bg-panel px-3 py-1 font-display text-xs uppercase tracking-wide text-ink shadow-anime-sm">
+                Quest 0{{ project.id }}
               </span>
-              <span class="action-word relative text-6xl" :class="project.actionTextClass">{{ project.action }}</span>
+              <span class="absolute bottom-4 right-5 animate-sparkle font-display text-3xl text-white/80">✦</span>
+              <span class="anime-burst relative text-5xl" :class="project.actionTextClass">{{ project.action }}</span>
             </div>
 
             <div class="p-6">
-              <h2 class="text-4xl">{{ project.name }}</h2>
+              <h2 class="text-3xl">{{ project.name }}</h2>
               <p class="mt-3 min-h-20 text-sm font-semibold leading-relaxed text-muted">
                 {{ project.description }}
               </p>
 
               <div class="mt-5 flex flex-wrap gap-2">
-                <span v-for="tech in project.technologies.slice(0, 3)" :key="tech" class="manga-chip">
+                <span v-for="tech in project.technologies.slice(0, 3)" :key="tech" class="anime-chip">
                   {{ tech }}
                 </span>
-                <span v-if="project.technologies.length > 3" class="manga-chip manga-chip-accent">
+                <span v-if="project.technologies.length > 3" class="anime-chip anime-chip-accent">
                   +{{ project.technologies.length - 3 }} more
                 </span>
               </div>
 
               <div class="mt-6 flex items-center justify-between gap-4 border-t-2 border-dashed border-ink pt-4">
                 <span class="text-xs font-extrabold uppercase tracking-widest text-muted">{{ project.role }}</span>
-                <span class="font-display text-xl uppercase tracking-wide text-manga-red">Open file →</span>
+                <span class="font-display text-sm uppercase tracking-wide text-anime-pink">Open quest →</span>
               </div>
             </div>
           </article>
@@ -203,29 +206,29 @@ onBeforeUnmount(() => {
 
     <div
       v-if="selectedProject"
-      class="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 px-4 py-8 backdrop-blur-sm"
+      class="fixed inset-0 z-[90] flex items-center justify-center bg-[#080b24]/75 px-4 py-8 backdrop-blur-md"
       @click.self="closeProjectDetails"
     >
       <article
         ref="dialogRef"
-        class="manga-panel max-h-[90vh] w-full max-w-4xl overflow-y-auto"
+        class="anime-card max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-[2rem]"
         role="dialog"
         aria-modal="true"
         tabindex="-1"
         :aria-labelledby="`project-${selectedProject.id}-title`"
       >
         <div class="relative flex min-h-40 items-center justify-center overflow-hidden border-b-[3px] border-ink px-6 py-10" :class="selectedProject.artClass">
-          <div class="absolute inset-0 speedlines-bg opacity-30"></div>
+          <div class="absolute inset-0 motionlines-bg opacity-30"></div>
           <div class="relative text-center">
-            <span class="manga-kicker">Case file 0{{ selectedProject.id }}</span>
-            <h2 :id="`project-${selectedProject.id}-title`" class="manga-title mt-4 text-5xl md:text-7xl">
+            <span class="anime-kicker">Quest file 0{{ selectedProject.id }}</span>
+            <h2 :id="`project-${selectedProject.id}-title`" class="anime-title mt-4 text-4xl md:text-6xl">
               {{ selectedProject.name }}
             </h2>
           </div>
           <button
             ref="initialCloseButtonRef"
             type="button"
-            class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center border-2 border-ink bg-panel text-ink shadow-manga-sm transition-transform hover:-rotate-6"
+            class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full border-2 border-ink bg-panel text-ink shadow-anime-sm transition-transform hover:-rotate-6"
             aria-label="Close project details"
             @click="closeProjectDetails"
           >
@@ -237,7 +240,7 @@ onBeforeUnmount(() => {
 
         <div class="p-6 md:p-8">
           <div class="speech-bubble speech-bubble-top p-5">
-            <h3 class="text-3xl">Mission briefing</h3>
+            <h3 class="text-2xl">Quest briefing</h3>
             <p class="mt-3 text-sm font-semibold leading-relaxed text-muted md:text-base">
               {{ selectedProject.description }}
             </p>
@@ -245,31 +248,31 @@ onBeforeUnmount(() => {
 
           <div class="mt-10 grid gap-8 md:grid-cols-2">
             <section>
-              <h3 class="text-3xl">Key moves</h3>
+              <h3 class="text-2xl">Key techniques</h3>
               <ul class="mt-4 space-y-3">
                 <li v-for="feature in selectedProject.features" :key="feature" class="flex items-start gap-3">
-                  <span class="mt-1.5 h-3 w-3 shrink-0 border-2 border-ink bg-manga-red"></span>
+                  <span class="mt-1.5 h-3 w-3 shrink-0 rotate-45 rounded-sm border-2 border-ink bg-anime-pink"></span>
                   <span class="text-sm font-semibold leading-relaxed text-muted">{{ feature }}</span>
                 </li>
               </ul>
             </section>
 
             <section>
-              <h3 class="text-3xl">Technologies</h3>
+              <h3 class="text-2xl">Technologies</h3>
               <div class="mt-4 flex flex-wrap gap-2">
-                <span v-for="tech in selectedProject.technologies" :key="tech" class="manga-chip">
+                <span v-for="tech in selectedProject.technologies" :key="tech" class="anime-chip">
                   {{ tech }}
                 </span>
               </div>
 
-              <h3 class="mt-8 text-3xl">Role</h3>
-              <p class="mt-3 font-hand text-3xl font-bold text-manga-red">{{ selectedProject.role }}</p>
+              <h3 class="mt-8 text-2xl">Role</h3>
+              <p class="mt-3 font-hand text-3xl font-bold text-anime-pink">{{ selectedProject.role }}</p>
             </section>
           </div>
 
           <div class="mt-10 flex justify-end border-t-2 border-dashed border-ink pt-6">
             <button type="button" class="btn btn-primary" @click="closeProjectDetails">
-              Close file
+              Close quest
             </button>
           </div>
         </div>
@@ -277,10 +280,11 @@ onBeforeUnmount(() => {
     </div>
 
     <section class="relative overflow-hidden border-t-[3px] border-ink bg-panel py-16 transition-colors duration-300 md:py-20">
-      <div class="pointer-events-none absolute inset-0 halftone-bg opacity-20"></div>
-      <div class="container relative text-center">
-        <span class="manga-kicker rotate-sticker-reverse">Team-up request</span>
-        <h2 class="manga-title mx-auto mt-5 max-w-3xl text-5xl md:text-7xl">Interested in working together?</h2>
+      <div class="pointer-events-none absolute inset-0 starscape-bg opacity-20"></div>
+      <div class="pointer-events-none absolute -right-20 top-0 h-64 w-64 rounded-full bg-anime-cyan/20 blur-3xl"></div>
+      <div class="container relative text-center" v-scroll-reveal>
+        <span class="anime-kicker tilt-sticker-reverse">Team-up request</span>
+        <h2 class="anime-title mx-auto mt-5 max-w-3xl text-4xl md:text-6xl">Interested in working together?</h2>
         <p class="mx-auto mt-5 max-w-2xl text-base font-semibold leading-relaxed text-muted md:text-lg">
           I am always open to discussing new projects and opportunities. Feel free to reach out!
         </p>

@@ -17,6 +17,19 @@ onMounted(() => {
 
 <template>
   <div>
+    <noscript>
+      <style>
+        .scroll-reveal {
+          opacity: 1 !important;
+          scale: 1 !important;
+          translate: 0 0 !important;
+        }
+
+        .skill-bar-thumb {
+          scale: 1 1 !important;
+        }
+      </style>
+    </noscript>
     <LoadingSpinner ref="loadingSpinner" />
     <NuxtLayout>
       <NuxtPage />

@@ -3,13 +3,16 @@ const currentYear = new Date().getFullYear();
 </script>
 
 <template>
-  <footer class="relative overflow-hidden border-t-[3px] border-ink bg-[#171717] text-[#fff8e7]">
-    <div class="pointer-events-none absolute inset-0 opacity-10" style="background-image: radial-gradient(circle, rgba(255, 248, 231, 0.35) 1px, transparent 1.5px); background-size: 13px 13px;"></div>
+  <footer class="relative overflow-hidden border-t-[3px] border-ink bg-[#11142f] text-[#eef4ff]">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-2 rainbow-sweep-bg"></div>
+    <div class="pointer-events-none absolute inset-0 starscape-bg opacity-20"></div>
+    <div class="pointer-events-none absolute -left-24 top-0 h-56 w-56 rounded-full bg-anime-pink/20 blur-3xl"></div>
+    <div class="pointer-events-none absolute -right-24 bottom-0 h-56 w-56 rounded-full bg-anime-cyan/20 blur-3xl"></div>
     <div class="container relative py-10">
       <div class="flex flex-col items-center justify-between gap-8 md:flex-row">
         <div class="text-center md:text-left">
           <p class="font-display text-3xl uppercase tracking-wide">Chiranjeeb</p>
-          <p class="mt-2 text-sm font-semibold uppercase tracking-[0.24em] opacity-80">Panels, ink &amp; production-ready code</p>
+          <p class="mt-2 text-sm font-semibold uppercase tracking-[0.24em] opacity-80">Anime energy &amp; production-ready code</p>
           <p class="mt-3 text-sm opacity-75">&copy; {{ currentYear }} All rights reserved.</p>
         </div>
 
@@ -18,7 +21,7 @@ const currentYear = new Date().getFullYear();
             href="https://github.com/Chiran-git"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex h-12 w-12 items-center justify-center border-2 border-[#fff8e7] bg-transparent text-[#fff8e7] shadow-[4px_4px_0_#fff8e7] transition-all duration-150 hover:-translate-y-1 hover:bg-manga-red hover:text-white"
+            class="flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-[#eef4ff] bg-transparent text-[#eef4ff] shadow-[4px_4px_0_#eef4ff] transition-all duration-150 hover:-translate-y-1 hover:border-anime-pink hover:bg-anime-pink hover:text-white hover:shadow-anime-glow"
             aria-label="GitHub profile"
           >
             <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -29,7 +32,7 @@ const currentYear = new Date().getFullYear();
             href="https://www.linkedin.com/in/chiranjeeb-gogoi-97b533a8"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex h-12 w-12 items-center justify-center border-2 border-[#fff8e7] bg-transparent text-[#fff8e7] shadow-[4px_4px_0_#fff8e7] transition-all duration-150 hover:-translate-y-1 hover:bg-manga-red hover:text-white"
+            class="flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-[#eef4ff] bg-transparent text-[#eef4ff] shadow-[4px_4px_0_#eef4ff] transition-all duration-150 hover:-translate-y-1 hover:border-anime-pink hover:bg-anime-pink hover:text-white hover:shadow-anime-glow"
             aria-label="LinkedIn profile"
           >
             <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">

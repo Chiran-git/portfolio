@@ -106,10 +106,11 @@ const experiences = [
       description="With over 8 years of experience in software development, I have worked across domains, teams, and technologies. This is the professional arc so far."
     />
 
-    <section class="section bg-paper transition-colors duration-300">
-      <div class="container">
-        <div class="speech-bubble mx-auto max-w-5xl p-6 md:p-8">
-          <span class="manga-kicker">Professional summary</span>
+    <section class="section relative overflow-hidden bg-paper transition-colors duration-300">
+      <div class="pointer-events-none absolute inset-0 aurora-bg opacity-75"></div>
+      <div class="container relative">
+        <div v-scroll-reveal class="speech-bubble mx-auto max-w-5xl p-6 md:p-8">
+          <span class="anime-kicker">Professional summary</span>
           <p class="mt-6 text-base font-semibold leading-relaxed text-muted md:text-lg">
             A result-oriented Software Engineer with over 8 years of experience in application development,
             specializing in backend and frontend technologies such as Laravel, PHP, Vue.js, and MySQL.
@@ -122,59 +123,68 @@ const experiences = [
         </div>
 
         <div class="mt-20">
-          <div class="flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
+          <div v-scroll-reveal class="flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
             <div>
-              <span class="manga-kicker rotate-sticker-reverse">Core competencies</span>
-              <h2 class="manga-title mt-5 text-5xl md:text-7xl">Power Set</h2>
+              <span class="anime-kicker tilt-sticker-reverse">Core competencies</span>
+              <h2 class="anime-title mt-5 text-4xl md:text-6xl">Ability Set</h2>
             </div>
-            <span class="action-word hidden -rotate-6 text-6xl lg:block">COMBO!</span>
+            <span class="anime-burst hidden -rotate-6 text-5xl lg:block">COMBO!</span>
           </div>
 
           <div class="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-5">
             <article
               v-for="(competency, index) in competencies"
               :key="competency.title"
-              class="manga-panel manga-panel-hover p-5"
-              :class="index % 2 === 0 ? 'xl:-rotate-1' : 'xl:rotate-1'"
+              v-scroll-reveal="index * 80"
+              class="anime-card anime-card-hover p-5"
+              :class="index % 2 === 0 ? 'xl:[rotate:-1deg]' : 'xl:[rotate:1deg]'"
             >
-              <span class="font-display text-4xl text-manga-red">0{{ index + 1 }}</span>
-              <h3 class="mt-4 text-2xl leading-tight">{{ competency.title }}</h3>
+              <div class="mb-5 h-2 rounded-full bg-gradient-to-r from-anime-pink via-anime-amber to-anime-cyan"></div>
+              <span class="font-display text-3xl text-anime-pink">0{{ index + 1 }}</span>
+              <h3 class="mt-4 text-xl leading-tight">{{ competency.title }}</h3>
               <p class="mt-3 text-sm font-semibold leading-relaxed text-muted">{{ competency.description }}</p>
             </article>
           </div>
         </div>
 
         <div class="mt-20">
-          <span class="manga-kicker">Work experience</span>
-          <h2 class="manga-title mt-5 text-5xl md:text-7xl">Mission Log</h2>
+          <div v-scroll-reveal>
+            <span class="anime-kicker">Work experience</span>
+            <h2 class="anime-title mt-5 text-4xl md:text-6xl">Adventure Log</h2>
+          </div>
 
           <div class="relative mt-12 max-w-5xl">
-            <div class="absolute bottom-0 left-6 top-0 hidden w-1 bg-ink sm:block"></div>
+            <div class="absolute bottom-0 left-6 top-0 hidden w-1.5 rounded-full bg-gradient-to-b from-anime-pink via-anime-violet to-anime-cyan sm:block"></div>
 
             <div class="space-y-10">
-              <article v-for="(exp, index) in experiences" :key="exp.company + exp.period" class="relative sm:pl-20">
-                <div class="chapter-tag mb-5 sm:absolute sm:left-0 sm:top-0 sm:mb-0">
+              <article
+                v-for="(exp, index) in experiences"
+                :key="exp.company + exp.period"
+                v-scroll-reveal="Math.min(index * 70, 210)"
+                class="relative sm:pl-20"
+              >
+                <div class="episode-badge mb-5 sm:absolute sm:left-0 sm:top-0 sm:mb-0">
                   {{ index + 1 }}
                 </div>
 
-                <div class="manga-panel manga-panel-hover p-6 md:p-7">
+                <div class="anime-card anime-card-hover p-6 md:p-7">
                   <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
                     <div>
-                      <h3 class="text-3xl md:text-4xl">{{ exp.role }}</h3>
-                      <p class="mt-2 font-hand text-3xl font-bold text-manga-red">@ {{ exp.company }}</p>
+                      <h3 class="text-2xl md:text-3xl">{{ exp.role }}</h3>
+                      <p class="mt-2 font-hand text-3xl font-bold text-anime-pink">@ {{ exp.company }}</p>
                     </div>
-                    <span class="manga-chip manga-chip-accent shrink-0">{{ exp.period }}</span>
+                    <span class="anime-chip anime-chip-accent shrink-0">{{ exp.period }}</span>
                   </div>
 
                   <ul class="mt-6 space-y-3">
                     <li v-for="item in exp.description" :key="item" class="flex items-start gap-3">
-                      <span class="mt-1.5 h-3 w-3 shrink-0 border-2 border-ink bg-manga-yellow"></span>
+                      <span class="mt-1.5 h-3 w-3 shrink-0 rotate-45 rounded-sm border-2 border-ink bg-anime-amber"></span>
                       <span class="text-sm font-semibold leading-relaxed text-muted">{{ item }}</span>
                     </li>
                   </ul>
 
                   <div class="mt-6 flex flex-wrap gap-2">
-                    <span v-for="tech in exp.technologies" :key="tech" class="manga-chip">
+                    <span v-for="tech in exp.technologies" :key="tech" class="anime-chip">
                       {{ tech }}
                     </span>
                   </div>
@@ -187,10 +197,11 @@ const experiences = [
     </section>
 
     <section class="relative overflow-hidden border-t-[3px] border-ink bg-panel py-16 transition-colors duration-300 md:py-20">
-      <div class="pointer-events-none absolute inset-0 speedlines-bg opacity-10"></div>
-      <div class="container relative text-center">
-        <span class="manga-kicker rotate-sticker">Flashback complete</span>
-        <h2 class="manga-title mx-auto mt-5 max-w-3xl text-5xl md:text-7xl">Interested in my background?</h2>
+      <div class="pointer-events-none absolute inset-0 motionlines-bg opacity-10"></div>
+      <div class="pointer-events-none absolute -right-24 top-0 h-64 w-64 rounded-full bg-anime-violet/20 blur-3xl"></div>
+      <div class="container relative text-center" v-scroll-reveal>
+        <span class="anime-kicker tilt-sticker">Flashback complete</span>
+        <h2 class="anime-title mx-auto mt-5 max-w-3xl text-4xl md:text-6xl">Interested in my background?</h2>
         <p class="mx-auto mt-5 max-w-2xl text-base font-semibold leading-relaxed text-muted md:text-lg">
           Learn more about my education and the projects I have worked on throughout my career.
         </p>

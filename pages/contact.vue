@@ -46,53 +46,55 @@ const submitForm = async () => {
       title="Get In Touch"
       eyebrow="Team-up request"
       action-word="HELLO!"
-      description="I am always interested in hearing about new projects, difficult technical puzzles, collaborations, and opportunities. Send a message and start the next chapter."
+      description="I am always interested in hearing about new projects, difficult technical puzzles, collaborations, and opportunities. Send a message and start the next episode."
     />
 
-    <section class="section bg-paper transition-colors duration-300">
-      <div class="container">
+    <section class="section relative overflow-hidden bg-paper transition-colors duration-300">
+      <div class="pointer-events-none absolute inset-0 aurora-bg opacity-75"></div>
+      <span class="pointer-events-none absolute right-[10%] top-16 animate-sparkle font-display text-4xl text-anime-cyan">✦</span>
+      <div class="container relative">
         <div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.85fr_1.15fr]">
-          <aside class="space-y-8">
-            <div class="manga-panel p-6 md:p-7">
-              <span class="manga-kicker">Contact information</span>
-              <h2 class="mt-5 text-4xl">Signal coordinates</h2>
+          <aside class="space-y-8" v-scroll-reveal>
+            <div class="anime-card p-6 md:p-7">
+              <span class="anime-kicker">Contact information</span>
+              <h2 class="mt-5 text-3xl">Hero coordinates</h2>
 
               <div class="mt-7 space-y-6">
                 <div class="flex items-start gap-4">
-                  <div class="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-ink bg-manga-red text-white shadow-manga-sm">
+                  <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-ink bg-gradient-to-br from-anime-pink to-anime-violet text-white shadow-anime-sm">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
                   </div>
                   <div class="min-w-0">
-                    <h3 class="text-2xl">Email</h3>
-                    <a href="mailto:chiranjeeb.gogoi@gmail.com" class="mt-1 block break-all text-sm font-bold text-muted underline decoration-manga-red decoration-2 underline-offset-4 hover:text-ink">
+                    <h3 class="text-xl">Email</h3>
+                    <a href="mailto:chiranjeeb.gogoi@gmail.com" class="mt-1 block break-all text-sm font-bold text-muted underline decoration-anime-pink decoration-2 underline-offset-4 hover:text-ink">
                       chiranjeeb.gogoi@gmail.com
                     </a>
                   </div>
                 </div>
 
                 <div class="flex items-start gap-4">
-                  <div class="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-ink bg-manga-yellow text-[#171717] shadow-manga-sm">
+                  <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-ink bg-gradient-to-br from-anime-amber to-anime-rose text-[#241a3f] shadow-anime-sm">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                     </svg>
                   </div>
                   <div>
-                    <h3 class="text-2xl">Phone</h3>
+                    <h3 class="text-xl">Phone</h3>
                     <p class="mt-1 text-sm font-bold text-muted">8761951580</p>
                   </div>
                 </div>
 
                 <div class="flex items-start gap-4">
-                  <div class="flex h-12 w-12 shrink-0 items-center justify-center border-2 border-ink bg-manga-blue text-white shadow-manga-sm">
+                  <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border-2 border-ink bg-gradient-to-br from-anime-cyan to-anime-indigo text-white shadow-anime-sm">
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                     </svg>
                   </div>
                   <div>
-                    <h3 class="text-2xl">Location</h3>
+                    <h3 class="text-xl">Location</h3>
                     <p class="mt-1 text-sm font-bold text-muted">New Delhi, India</p>
                   </div>
                 </div>
@@ -100,13 +102,13 @@ const submitForm = async () => {
             </div>
 
             <div class="speech-bubble p-6">
-              <span class="font-hand text-3xl font-bold text-manga-red">connect with me</span>
+              <span class="font-hand text-3xl font-bold text-anime-pink">connect with me</span>
               <div class="mt-5 flex gap-4">
                 <a
                   href="https://github.com/Chiran-git"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex h-12 w-12 items-center justify-center border-2 border-ink bg-panel text-ink shadow-manga-sm transition-all hover:-translate-y-1 hover:bg-manga-yellow hover:text-[#171717]"
+                  class="flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-ink bg-panel text-ink shadow-anime-sm transition-all hover:-translate-y-1 hover:bg-anime-amber hover:text-[#241a3f] hover:shadow-anime-glow"
                   aria-label="GitHub profile"
                 >
                   <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -117,7 +119,7 @@ const submitForm = async () => {
                   href="https://www.linkedin.com/in/chiranjeeb-gogoi-97b533a8"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex h-12 w-12 items-center justify-center border-2 border-ink bg-panel text-ink shadow-manga-sm transition-all hover:-translate-y-1 hover:bg-manga-yellow hover:text-[#171717]"
+                  class="flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-ink bg-panel text-ink shadow-anime-sm transition-all hover:-translate-y-1 hover:bg-anime-amber hover:text-[#241a3f] hover:shadow-anime-glow"
                   aria-label="LinkedIn profile"
                 >
                   <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -128,16 +130,16 @@ const submitForm = async () => {
             </div>
           </aside>
 
-          <div class="manga-panel p-6 md:p-8">
-            <div v-if="isSubmitted" class="border-[3px] border-ink bg-manga-yellow p-6 text-[#171717] shadow-manga-sm">
+          <div class="anime-card p-6 md:p-8" v-scroll-reveal="140">
+            <div v-if="isSubmitted" class="rounded-3xl border-[3px] border-ink bg-gradient-to-br from-anime-amber to-anime-emerald p-6 text-[#241a3f] shadow-anime-sm">
               <div class="flex flex-col items-start gap-5 sm:flex-row">
                 <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-[3px] border-ink bg-white">
-                  <svg class="h-8 w-8 text-manga-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg class="h-8 w-8 text-anime-emerald" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
                 <div>
-                  <h2 class="text-4xl">Message sent successfully!</h2>
+                  <h2 class="text-3xl">Message sent successfully!</h2>
                   <p class="mt-3 text-sm font-bold leading-relaxed">
                     Thank you for reaching out. I will get back to you as soon as possible.
                   </p>
@@ -151,62 +153,62 @@ const submitForm = async () => {
             <form v-else class="space-y-6" @submit.prevent="submitForm">
               <div class="flex flex-col items-start justify-between gap-4 border-b-[3px] border-ink pb-6 sm:flex-row sm:items-center">
                 <div>
-                  <span class="manga-kicker">Message panel</span>
-                  <h2 class="mt-4 text-5xl">Write the next panel</h2>
+                  <span class="anime-kicker">Message scene</span>
+                  <h2 class="mt-4 text-3xl md:text-4xl">Write the next scene</h2>
                 </div>
-                <span class="action-word hidden -rotate-6 text-5xl sm:block">SEND!</span>
+                <span class="anime-burst hidden -rotate-6 text-4xl sm:block">SEND!</span>
               </div>
 
-              <div v-if="errorMessage" class="border-2 border-ink bg-manga-red p-4 text-sm font-bold text-white shadow-manga-sm">
+              <div v-if="errorMessage" class="rounded-2xl border-2 border-ink bg-anime-pink p-4 text-sm font-bold text-white shadow-anime-sm">
                 {{ errorMessage }}
               </div>
 
               <div class="grid gap-6 sm:grid-cols-2">
                 <div>
-                  <label for="name" class="manga-label">Name</label>
+                  <label for="name" class="anime-label">Name</label>
                   <input
                     id="name"
                     v-model="form.name"
                     type="text"
                     required
-                    class="manga-input"
+                    class="anime-input"
                     placeholder="Your name"
                   />
                 </div>
 
                 <div>
-                  <label for="email" class="manga-label">Email</label>
+                  <label for="email" class="anime-label">Email</label>
                   <input
                     id="email"
                     v-model="form.email"
                     type="email"
                     required
-                    class="manga-input"
+                    class="anime-input"
                     placeholder="you@example.com"
                   />
                 </div>
               </div>
 
               <div>
-                <label for="subject" class="manga-label">Subject</label>
+                <label for="subject" class="anime-label">Subject</label>
                 <input
                   id="subject"
                   v-model="form.subject"
                   type="text"
                   required
-                  class="manga-input"
+                  class="anime-input"
                   placeholder="What should we build?"
                 />
               </div>
 
               <div>
-                <label for="message" class="manga-label">Message</label>
+                <label for="message" class="anime-label">Message</label>
                 <textarea
                   id="message"
                   v-model="form.message"
                   rows="6"
                   required
-                  class="manga-input resize-y"
+                  class="anime-input resize-y"
                   placeholder="Tell me about the project, puzzle, or opportunity..."
                 ></textarea>
               </div>
