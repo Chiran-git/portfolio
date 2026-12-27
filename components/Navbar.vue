@@ -113,7 +113,7 @@ const closeMenu = () => {
       </div>
     </div>
 
-    <div v-if="isMenuOpen" class="border-t-[3px] border-ink bg-panel lg:hidden">
+    <div v-if="isMenuOpen" class="max-h-[calc(100vh-5rem)] overflow-y-auto overscroll-contain border-t-[3px] border-ink bg-panel lg:hidden">
       <div class="container grid gap-3 py-5">
         <NuxtLink
           v-for="(item, index) in navItems"
