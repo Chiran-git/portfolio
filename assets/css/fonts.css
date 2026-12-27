@@ -1,12 +1,7 @@
-/* Poppins font has been removed from the application */
-/* If you want to add a new font, you can define it here */
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800&display=swap');
 
-/* Import Montserrat from Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap');
-
-/* Define Montserrat as a font family */
 @layer base {
   html {
-    font-family: 'Montserrat', sans-serif;
+    font-family: 'Montserrat', system-ui, sans-serif;
   }
 }

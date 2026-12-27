@@ -1,102 +1,148 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n';
 import { useHead } from '#imports';
 import PageHeader from '@/components/PageHeader.vue';
 
-const { t } = useI18n();
-
 useHead({
-  title: t('skills.title') + ' - ' + t('hero.fullName')
+  title: 'Skills - Chiranjeeb Gogoi'
 });
 
-const backendSkills = [
-  { name: 'Laravel', level: 90 },
-  { name: 'PHP', level: 95 },
-  { name: 'MySQL', level: 85 },
-  { name: 'MongoDB', level: 80 },
-  { name: 'Redis', level: 75 },
-  { name: 'Spring Boot', level: 50 },
-  { name: 'Java', level: 50 }
+interface Skill {
+  name: string;
+  level: number;
+}
+
+interface CoreSkillSection {
+  title: string;
+  shortTitle: string;
+  action: string;
+  description: string;
+  features: string[];
+  skills: Skill[];
+}
+
+const coreSkillSections: CoreSkillSection[] = [
+  {
+    title: 'Backend Development',
+    shortTitle: 'Backend',
+    action: 'SERVER!',
+    description: 'My core expertise lies in Laravel and PHP, where I have built numerous scalable applications. I have extensive experience with database systems including MySQL and MongoDB, along with performance optimization through Redis caching.',
+    features: [
+      'RESTful API development',
+      'Database query optimization',
+      'Caching strategies',
+      'Authentication and authorization'
+    ],
+    skills: [
+      { name: 'Laravel', level: 90 },
+      { name: 'PHP', level: 95 },
+      { name: 'MySQL', level: 85 },
+      { name: 'MongoDB', level: 80 },
+      { name: 'Redis', level: 75 },
+      { name: 'Spring Boot', level: 50 },
+      { name: 'Java', level: 50 }
+    ]
+  },
+  {
+    title: 'Frontend Development',
+    shortTitle: 'Frontend',
+    action: 'SPARK!',
+    description: 'I specialize in Vue.js for building dynamic and responsive user interfaces. My experience ranges from creating custom components to managing complex application state and integrating with RESTful APIs.',
+    features: [
+      'Vue.js component development',
+      'Responsive web design',
+      'UI/UX implementation',
+      'API integration'
+    ],
+    skills: [
+      { name: 'Vue.js', level: 90 },
+      { name: 'JavaScript', level: 88 },
+      { name: 'HTML', level: 95 },
+      { name: 'CSS', level: 85 }
+    ]
+  }
 ];
 
-const frontendSkills = [
-  { name: 'Vue.js', level: 90 },
-  { name: 'JavaScript', level: 88 },
-  { name: 'HTML', level: 95 },
-  { name: 'CSS', level: 85 }
-];
-
-const toolsSkills = [
-  { name: 'Git', level: 90 },
-  { name: 'Jira', level: 85 },
-  { name: 'AWS', level: 75 },
-  { name: 'Laravel Echo Server', level: 80 },
-  { name: 'Laravel Horizon', level: 80 }
-];
-
-const testingSkills = [
-  { name: 'PHP Unit Testing', level: 85 },
-  { name: 'CI/CD Pipelines', level: 80 }
-];
-
-const otherSkills = [
-  { name: 'NodeJs', level: 80 }
+const supportGroups = [
+  {
+    title: 'Tools & Platforms',
+    action: 'GEAR!',
+    skills: [
+      { name: 'Git', level: 90 },
+      { name: 'Jira', level: 85 },
+      { name: 'AWS', level: 75 },
+      { name: 'Laravel Echo Server', level: 80 },
+      { name: 'Laravel Horizon', level: 80 }
+    ]
+  },
+  {
+    title: 'Testing & Deployment',
+    action: 'SHIP!',
+    skills: [
+      { name: 'PHP Unit Testing', level: 85 },
+      { name: 'CI/CD Pipelines', level: 80 }
+    ]
+  },
+  {
+    title: 'Others',
+    action: 'EXTRA!',
+    skills: [
+      { name: 'Node.js', level: 80 }
+    ]
+  }
 ];
 </script>
 
 <template>
   <div>
-    <!-- Using the PageHeader component -->
     <PageHeader
-      titleKey="skills.title"
-      descriptionKey="skills.experienceSummary"
+      title="Skills"
+      eyebrow="Power level sheet"
+      action-word="LEVEL UP!"
+      description="Over 8 years of experience across backend systems, frontend interfaces, cloud platforms, and delivery workflows. Here is the full technical arsenal."
     />
 
-    <!-- Backend Skills -->
-    <section class="py-12 bg-white dark:bg-gray-800 transition-colors duration-200">
-      <div class="container mx-auto px-8">
-        <h2 class="text-3xl font-bold text-center text-gray-900 dark:text-white mb-8">{{ t('skills.backend') }}</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div class="space-y-8">
-            <div v-for="(skill, index) in backendSkills" :key="index" class="space-y-2">
-              <div class="flex justify-between items-center">
-                <span class="text-sm font-medium">{{ skill.name }}</span>
-                <span class="text-sm text-gray-500">{{ skill.level }}%</span>
+    <section
+      v-for="(section, sectionIndex) in coreSkillSections"
+      :key="section.title"
+      class="section transition-colors duration-300"
+      :class="sectionIndex % 2 === 0 ? 'bg-paper' : 'border-y-[3px] border-ink bg-panel'"
+    >
+      <div class="container grid items-center gap-10 lg:grid-cols-2">
+        <div :class="sectionIndex % 2 === 0 ? '' : 'lg:order-2'">
+          <div class="manga-panel p-6 md:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="manga-kicker">{{ section.shortTitle }}</span>
+                <h2 class="mt-4 text-5xl">{{ section.title }}</h2>
               </div>
-              <div class="skill-bar-track">
-                <div class="skill-bar-thumb" :style="{ width: skill.level + '%' }"></div>
+              <span class="action-word -rotate-6 text-5xl md:text-6xl">{{ section.action }}</span>
+            </div>
+
+            <div class="mt-8 space-y-6">
+              <div v-for="skill in section.skills" :key="skill.name" class="space-y-2">
+                <div class="flex items-end justify-between gap-4">
+                  <span class="text-sm font-extrabold uppercase tracking-wide text-ink">{{ skill.name }}</span>
+                  <span class="font-display text-2xl leading-none text-manga-red">{{ skill.level }}%</span>
+                </div>
+                <div class="skill-bar-track">
+                  <div class="skill-bar-thumb" :style="{ width: skill.level + '%' }"></div>
+                </div>
               </div>
             </div>
           </div>
-          <div class="bg-primary-50 dark:bg-gray-800 p-8 rounded-lg transition-colors duration-200">
-            <h3 class="text-xl font-bold text-center text-gray-900 dark:text-white mb-4">{{ t('skills.backendTitle') }}</h3>
-            <p class="text-sm text-gray-700 dark:text-gray-300">
-              {{ t('skills.backendDescription') }}
+        </div>
+
+        <div :class="sectionIndex % 2 === 0 ? '' : 'lg:order-1'">
+          <div class="speech-bubble p-6 md:p-8">
+            <span class="font-hand text-3xl font-bold text-manga-red">battle notes</span>
+            <h3 class="mt-3 text-4xl">{{ section.title }}</h3>
+            <p class="mt-4 text-sm font-semibold leading-relaxed text-muted md:text-base">
+              {{ section.description }}
             </p>
-            <ul class="mt-4 space-y-2">
-              <li class="flex items-start">
-                <svg class="w-5 h-5 text-primary-500 dark:text-primary-400 mr-2 mt-1" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                </svg>
-                <span class="text-sm">{{ t('skills.backendFeatures.api') }}</span>
-              </li>
-              <li class="flex items-start">
-                <svg class="w-5 h-5 text-primary-500 dark:text-primary-400 mr-2 mt-1" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                </svg>
-                <span class="text-sm">{{ t('skills.backendFeatures.dbOptimization') }}</span>
-              </li>
-              <li class="flex items-start">
-                <svg class="w-5 h-5 text-primary-500 dark:text-primary-400 mr-2 mt-1" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                </svg>
-                <span class="text-sm">{{ t('skills.backendFeatures.caching') }}</span>
-              </li>
-              <li class="flex items-start">
-                <svg class="w-5 h-5 text-primary-500 dark:text-primary-400 mr-2 mt-1" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                </svg>
-                <span class="text-sm">{{ t('skills.backendFeatures.auth') }}</span>
+            <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+              <li v-for="feature in section.features" :key="feature" class="flex items-start gap-3">
+                <span class="mt-1 h-3 w-3 shrink-0 border-2 border-ink bg-manga-red"></span>
+                <span class="text-sm font-bold leading-relaxed text-ink">{{ feature }}</span>
               </li>
             </ul>
           </div>
@@ -104,121 +150,60 @@ const otherSkills = [
       </div>
     </section>
 
-    <!-- Frontend Skills -->
-    <section class="py-12 bg-gray-50 dark:bg-gray-900 transition-colors duration-200">
-      <div class="container mx-auto px-8">
-        <h2 class="text-3xl font-bold text-center text-gray-900 dark:text-white mb-8">{{ t('skills.frontend') }}</h2>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md order-2 md:order-1 transition-colors duration-200">
-            <h3 class="text-xl font-bold text-center text-gray-900 dark:text-white mb-4">{{ t('skills.frontendTitle') }}</h3>
-            <p class="text-sm text-gray-700 dark:text-gray-300">
-              {{ t('skills.frontendDescription') }}
-            </p>
-            <ul class="mt-4 space-y-2">
-              <li class="flex items-start">
-                <svg class="w-5 h-5 text-primary-500 dark:text-primary-400 mr-2 mt-1" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                </svg>
-                <span class="text-sm">{{ t('skills.frontendFeatures.components') }}</span>
-              </li>
-              <li class="flex items-start">
-                <svg class="w-5 h-5 text-primary-500 dark:text-primary-400 mr-2 mt-1" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                </svg>
-                <span class="text-sm">{{ t('skills.frontendFeatures.responsive') }}</span>
-              </li>
-              <li class="flex items-start">
-                <svg class="w-5 h-5 text-primary-500 dark:text-primary-400 mr-2 mt-1" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                </svg>
-                <span class="text-sm">{{ t('skills.frontendFeatures.uiux') }}</span>
-              </li>
-              <li class="flex items-start">
-                <svg class="w-5 h-5 text-primary-500 dark:text-primary-400 mr-2 mt-1" fill="currentColor" viewBox="0 0 20 20">
-                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                </svg>
-                <span class="text-sm">{{ t('skills.frontendFeatures.apiIntegration') }}</span>
-              </li>
-            </ul>
-          </div>
-          <div class="space-y-8 order-1 md:order-2">
-            <div v-for="(skill, index) in frontendSkills" :key="index" class="space-y-2">
-              <div class="flex justify-between items-center">
-                <span class="text-sm font-medium">{{ skill.name }}</span>
-                <span class="text-sm text-gray-500">{{ skill.level }}%</span>
-              </div>
-              <div class="skill-bar-track">
-                <div class="skill-bar-thumb" :style="{ width: skill.level + '%' }"></div>
+    <section class="section bg-paper transition-colors duration-300">
+      <div class="container">
+        <div class="mx-auto max-w-3xl text-center">
+          <span class="manga-kicker rotate-sticker">Support techniques</span>
+          <h2 class="manga-title mt-5 text-5xl md:text-7xl">Utility Belt</h2>
+          <div class="ink-divider mx-auto mt-6"></div>
+        </div>
+
+        <div class="mt-12 grid gap-8 lg:grid-cols-3">
+          <article
+            v-for="(group, index) in supportGroups"
+            :key="group.title"
+            class="manga-panel manga-panel-hover overflow-hidden"
+            :class="index % 2 === 0 ? 'lg:-rotate-1' : 'lg:rotate-1'"
+          >
+            <div class="relative border-b-[3px] border-ink bg-ink px-6 py-5 text-paper">
+              <div class="absolute inset-0 halftone-bg opacity-10"></div>
+              <div class="relative flex items-center justify-between gap-3">
+                <h3 class="text-3xl text-paper">{{ group.title }}</h3>
+                <span class="font-display text-2xl uppercase text-manga-yellow">{{ group.action }}</span>
               </div>
             </div>
-          </div>
+            <div class="space-y-6 p-6">
+              <div v-for="skill in group.skills" :key="skill.name" class="space-y-2">
+                <div class="flex items-center justify-between gap-4">
+                  <span class="text-sm font-extrabold uppercase tracking-wide text-ink">{{ skill.name }}</span>
+                  <span class="font-display text-xl leading-none text-manga-red">{{ skill.level }}%</span>
+                </div>
+                <div class="skill-bar-track">
+                  <div class="skill-bar-thumb" :style="{ width: skill.level + '%' }"></div>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Other Skills -->
-    <section class="py-12 bg-white dark:bg-gray-800 transition-colors duration-200">
-      <div class="container mx-auto px-8">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <!-- Tools & Platforms -->
-          <div>
-            <h2 class="text-2xl font-bold text-center text-gray-900 dark:text-white mb-6">{{ t('skills.tools') }}</h2>
-            <div class="space-y-6">
-              <div v-for="(skill, index) in toolsSkills" :key="index" class="space-y-2">
-                <div class="flex justify-between items-center">
-                  <span class="text-sm font-medium">{{ skill.name }}</span>
-                </div>
-                <div class="skill-bar-track">
-                  <div class="skill-bar-thumb" :style="{ width: skill.level + '%' }"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- Testing & Deployment -->
-          <div>
-            <h2 class="text-2xl font-bold text-center text-gray-900 dark:text-white mb-6">{{ t('skills.testing') }}</h2>
-            <div class="space-y-6">
-              <div v-for="(skill, index) in testingSkills" :key="index" class="space-y-2">
-                <div class="flex justify-between items-center">
-                  <span class="text-sm font-medium">{{ skill.name }}</span>
-                </div>
-                <div class="skill-bar-track">
-                  <div class="skill-bar-thumb" :style="{ width: skill.level + '%' }"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- Others -->
-          <div>
-            <h2 class="text-2xl font-bold text-center text-gray-900 dark:text-white mb-6">{{ t('skills.others') }}</h2>
-            <div class="space-y-6">
-              <div v-for="(skill, index) in otherSkills" :key="index" class="space-y-2">
-                <div class="flex justify-between items-center">
-                  <span class="text-sm font-medium">{{ skill.name }}</span>
-                </div>
-                <div class="skill-bar-track">
-                  <div class="skill-bar-thumb" :style="{ width: skill.level + '%' }"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Call to Action -->
-    <section class="py-16 bg-primary-50 dark:bg-primary-900 transition-colors duration-200">
-      <div class="container mx-auto px-8 text-center">
-        <h2 class="text-3xl font-bold mb-4 text-center text-gray-900 dark:text-white">{{ t('skills.ctaTitle') }}</h2>
-        <p class="text-sm mb-8 text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
-          {{ t('skills.ctaDescription') }}
+    <section class="relative overflow-hidden border-t-[3px] border-ink bg-manga-yellow py-16 text-[#171717]">
+      <div class="pointer-events-none absolute inset-0 halftone-bg opacity-20"></div>
+      <div class="container relative text-center">
+        <span class="manga-kicker border-[#171717] bg-[#171717] text-white shadow-none">Combo move</span>
+        <h2 class="mx-auto mt-5 max-w-3xl font-display text-5xl uppercase leading-none tracking-wide md:text-7xl">
+          Interested in my work?
+        </h2>
+        <p class="mx-auto mt-5 max-w-2xl text-base font-bold leading-relaxed md:text-lg">
+          Check out my experience and projects to see how these skills perform in real-world battles.
         </p>
-        <div class="flex justify-center space-x-4">
+        <div class="mt-9 flex flex-wrap justify-center gap-4">
           <NuxtLink to="/experience" class="btn btn-primary">
-            {{ t('nav.experience') }}
+            Experience
           </NuxtLink>
-          <NuxtLink to="/projects" class="btn btn-outline">
-            {{ t('nav.projects') }}
+          <NuxtLink to="/projects" class="btn border-[#171717] bg-panel text-ink">
+            Projects
           </NuxtLink>
         </div>
       </div>

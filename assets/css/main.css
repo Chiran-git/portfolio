@@ -7,32 +7,50 @@
 
 @layer base {
   :root {
-    --primary-500-rgb: 0, 135, 255;
+    --color-paper: 255 248 231;
+    --color-panel: 255 253 245;
+    --color-ink: 22 22 22;
+    --color-muted: 91 85 74;
+    --color-accent-soft: 255 210 63;
   }
-  
+
   .dark {
-    --primary-500-rgb: 0, 135, 255;
+    --color-paper: 18 18 17;
+    --color-panel: 31 30 27;
+    --color-ink: 246 239 221;
+    --color-muted: 190 181 158;
+    --color-accent-soft: 255 210 63;
   }
 
   html {
     @apply scroll-smooth;
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
-  }
-
-  /* Scrollbar styling - Webkit */
-  body::-webkit-scrollbar {
-    width: .5rem;
-  }
-
-  body::-webkit-scrollbar-thumb {
-    background: linear-gradient(#cb84d6, #9bbfe1);
-    border-radius: 4px;
+    scroll-padding-top: 6rem;
   }
 
   body {
-    @apply bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-200;
-    scroll-behavior: smooth;
+    @apply bg-paper text-ink font-body antialiased transition-colors duration-300;
+    background-image:
+      radial-gradient(circle, rgb(var(--color-ink) / 0.07) 1px, transparent 1.4px),
+      linear-gradient(rgb(var(--color-paper)), rgb(var(--color-paper)));
+    background-size: 18px 18px, auto;
+  }
+
+  ::selection {
+    @apply bg-manga-yellow;
+    color: #171717;
+  }
+
+  body::-webkit-scrollbar {
+    width: 0.65rem;
+  }
+
+  body::-webkit-scrollbar-track {
+    background: rgb(var(--color-paper));
+  }
+
+  body::-webkit-scrollbar-thumb {
+    background: rgb(var(--color-ink));
+    border: 2px solid rgb(var(--color-paper));
   }
 
   h1,
@@ -41,40 +59,186 @@
   h4,
   h5,
   h6 {
-    @apply font-bold text-gray-900 dark:text-white transition-colors duration-200;
-  }
-
-  h1 {
-    @apply text-4xl md:text-5xl;
-  }
-
-  h2 {
-    @apply text-3xl md:text-4xl;
-  }
-
-  h3 {
-    @apply text-2xl md:text-3xl;
+    @apply font-display uppercase leading-none tracking-wide text-ink transition-colors duration-300;
   }
 }
 
 @layer components {
   .btn {
-    @apply px-4 py-2 rounded-full transition-colors duration-200;
+    @apply inline-flex items-center justify-center gap-2 border-2 border-ink px-5 py-3 font-display text-lg uppercase tracking-wider transition-all duration-150;
+    box-shadow: 5px 5px 0 rgb(var(--color-ink));
+  }
+
+  .btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 rgb(var(--color-ink));
+  }
+
+  .btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 rgb(var(--color-ink));
+  }
+
+  .btn:focus-visible {
+    @apply outline outline-4 outline-offset-4 outline-manga-yellow;
   }
 
   .btn-primary {
-    @apply bg-primary-500 hover:bg-primary-600 text-white dark:bg-primary-600 dark:hover:bg-primary-700;
+    @apply bg-manga-red text-white;
+  }
+
+  .btn-secondary {
+    @apply bg-manga-yellow text-[#171717];
   }
 
   .btn-outline {
-    @apply border border-primary-500 text-primary-500 hover:bg-primary-50 dark:border-primary-400 dark:text-primary-400 dark:hover:bg-primary-900;
+    @apply bg-panel text-ink;
   }
 
   .container {
-    @apply px-4 mx-auto;
+    @apply mx-auto px-4 sm:px-6 lg:px-8;
   }
 
   .section {
-    @apply py-12 md:py-20;
+    @apply py-14 md:py-20;
+  }
+
+  .manga-panel {
+    @apply relative border-[3px] border-ink bg-panel transition-colors duration-300;
+    box-shadow: 8px 8px 0 rgb(var(--color-ink));
+  }
+
+  .manga-panel-flat {
+    @apply relative border-[3px] border-ink bg-panel transition-colors duration-300;
+  }
+
+  .manga-panel-hover {
+    @apply transition-all duration-200;
+  }
+
+  .manga-panel-hover:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 12px 12px 0 rgb(var(--color-ink));
+  }
+
+  .manga-kicker {
+    @apply inline-flex items-center border-2 border-ink bg-ink px-3 py-1 font-display text-sm uppercase tracking-widest text-paper;
+    box-shadow: 4px 4px 0 #e5383b;
+  }
+
+  .manga-title {
+    @apply font-display uppercase leading-none tracking-wide text-ink;
+    text-shadow: 3px 3px 0 rgb(var(--color-accent-soft) / 0.8);
+  }
+
+  .manga-chip {
+    @apply inline-flex items-center border-2 border-ink bg-panel px-3 py-1 text-xs font-bold uppercase tracking-wide text-ink;
+    box-shadow: 3px 3px 0 rgb(var(--color-ink));
+  }
+
+  .manga-chip-accent {
+    @apply bg-manga-yellow text-[#171717];
+  }
+
+  .manga-photo {
+    filter: grayscale(1) contrast(1.28);
+  }
+
+  .halftone-bg {
+    background-image: radial-gradient(circle, rgb(var(--color-ink) / 0.18) 1px, transparent 1.5px);
+    background-size: 13px 13px;
+  }
+
+  .speedlines-bg {
+    background-image: repeating-linear-gradient(
+      112deg,
+      transparent 0,
+      transparent 18px,
+      rgb(var(--color-ink) / 0.16) 18px,
+      rgb(var(--color-ink) / 0.16) 20px
+    );
+  }
+
+  .diagonal-ink-bg {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      rgb(var(--color-ink)) 0,
+      rgb(var(--color-ink)) 10px,
+      transparent 10px,
+      transparent 20px
+    );
+  }
+
+  .speech-bubble {
+    @apply relative border-[3px] border-ink bg-panel;
+    box-shadow: 7px 7px 0 rgb(var(--color-ink));
+  }
+
+  .speech-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 2.75rem;
+    width: 24px;
+    height: 24px;
+    background: inherit;
+    border-right: 3px solid rgb(var(--color-ink));
+    border-bottom: 3px solid rgb(var(--color-ink));
+    transform: rotate(45deg);
+  }
+
+  .speech-bubble-top::after {
+    bottom: auto;
+    top: -15px;
+    border: 0;
+    border-left: 3px solid rgb(var(--color-ink));
+    border-top: 3px solid rgb(var(--color-ink));
+  }
+
+  .action-word {
+    @apply inline-block font-display uppercase leading-none text-manga-red;
+    text-shadow:
+      2px 2px 0 rgb(var(--color-ink)),
+      5px 5px 0 rgb(var(--color-accent-soft) / 0.85);
+  }
+
+  .chapter-tag {
+    @apply inline-flex h-12 w-12 items-center justify-center rounded-full border-[3px] border-ink bg-manga-red font-display text-xl text-white;
+    box-shadow: 4px 4px 0 rgb(var(--color-ink));
+  }
+
+  .ink-divider {
+    @apply h-1 w-24 border-y-2 border-ink bg-manga-red;
+  }
+
+  .manga-input {
+    @apply mt-2 block w-full border-2 border-ink bg-panel px-4 py-3 text-sm font-semibold text-ink transition-all duration-150 placeholder:text-muted focus:outline-none;
+  }
+
+  .manga-input:focus {
+    box-shadow: 5px 5px 0 #e5383b;
+    transform: translate(-1px, -1px);
+  }
+
+  .manga-label {
+    @apply block font-display text-lg uppercase tracking-wide text-ink;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .clip-panel-corner {
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  }
+
+  .rotate-sticker {
+    transform: rotate(-5deg);
+  }
+
+  .rotate-sticker-reverse {
+    transform: rotate(4deg);
   }
 }

@@ -1,23 +1,34 @@
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n';
-import { ref } from 'vue';
+import { onBeforeUnmount, ref, watch } from 'vue';
 import { useHead } from '#imports';
 import PageHeader from '@/components/PageHeader.vue';
 
-const { t } = useI18n();
-
 useHead({
-  title: t('projects.title') + ' - ' + t('hero.fullName')
+  title: 'Projects - Chiranjeeb Gogoi'
 });
 
-const projects = [
+interface Project {
+  id: number;
+  name: string;
+  action: string;
+  artClass: string;
+  actionTextClass: string;
+  description: string;
+  technologies: string[];
+  role: string;
+  features: string[];
+}
+
+const projects: Project[] = [
   {
     id: 1,
     name: 'RosterBuster',
+    action: 'PARSE!',
+    artClass: 'bg-manga-yellow',
+    actionTextClass: 'text-manga-red',
     description: 'An airline crew scheduling application for parsing rosters and providing notifications to flight crew members.',
     technologies: ['Laravel', 'MySQL', 'AWS S3', 'CloudWatch', 'Vue.js'],
     role: 'Full Stack Developer',
-    image: '/images/projects/rosterbuster.jpg',
     features: [
       'Implemented a robust parsing system for various airline roster formats',
       'Built a real-time notification system for schedule changes',
@@ -28,10 +39,12 @@ const projects = [
   {
     id: 2,
     name: 'Surbo Chat',
+    action: 'PING!',
+    artClass: 'bg-manga-red',
+    actionTextClass: 'text-white',
     description: 'A real-time messaging platform with advanced features for team collaboration.',
     technologies: ['Laravel', 'MySQL', 'Laravel Echo Server', 'Redis', 'MongoDB'],
     role: 'Backend Developer',
-    image: '/images/projects/surbo.jpg',
     features: [
       'Built a scalable backend architecture for handling thousands of concurrent users',
       'Implemented real-time messaging using WebSockets',
@@ -42,10 +55,12 @@ const projects = [
   {
     id: 3,
     name: 'Empeq POC',
+    action: 'DATA!',
+    artClass: 'bg-manga-blue',
+    actionTextClass: 'text-white',
     description: 'A financial platform for managing organizational funds and assets with detailed analytics.',
     technologies: ['Laravel', 'MySQL', 'Vue.js'],
     role: 'Full Stack Developer',
-    image: '/images/projects/empeq.jpg',
     features: [
       'Developed a comprehensive financial dashboard with real-time analytics',
       'Implemented secure authentication and authorization systems',
@@ -55,127 +70,175 @@ const projects = [
   }
 ];
 
-const selectedProject = ref(null);
+const selectedProject = ref<Project | null>(null);
 
-const showProjectDetails = (project) => {
+const showProjectDetails = (project: Project) => {
   selectedProject.value = project;
 };
 
 const closeProjectDetails = () => {
   selectedProject.value = null;
 };
+
+const closeOnEscape = (event: KeyboardEvent) => {
+  if (event.key === 'Escape') {
+    closeProjectDetails();
+  }
+};
+
+watch(selectedProject, (project) => {
+  if (project) {
+    window.addEventListener('keydown', closeOnEscape);
+  } else {
+    window.removeEventListener('keydown', closeOnEscape);
+  }
+});
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', closeOnEscape);
+});
 </script>
 
 <template>
   <div>
-    <!-- Using the PageHeader component -->
     <PageHeader
-      titleKey="projects.title"
-      descriptionKey="projects.intro"
+      title="Projects"
+      eyebrow="Mission files"
+      action-word="ACTION!"
+      description="Enterprise applications, scalable platforms, real-time systems, and production problem solving. Open a case file to inspect the mission details."
     />
 
-    <!-- Projects Grid -->
-    <section class="py-16 bg-white dark:bg-gray-800 transition-colors duration-200">
-      <div class="container mx-auto px-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <div v-for="project in projects" :key="project.id" 
-              class="bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow-md transition-all hover:shadow-xl hover:-translate-y-1 cursor-pointer"
-              @click="showProjectDetails(project)">
-            <div class="h-48 bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
-              <!-- Use an actual image in production -->
-              <svg class="w-24 h-24 text-gray-400 dark:text-gray-500" fill="currentColor" viewBox="0 0 20 20">
-                <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd" />
-              </svg>
+    <section class="section bg-paper transition-colors duration-300">
+      <div class="container">
+        <div class="grid gap-9 md:grid-cols-2 xl:grid-cols-3">
+          <article
+            v-for="project in projects"
+            :key="project.id"
+            class="manga-panel manga-panel-hover cursor-pointer overflow-hidden focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-manga-yellow"
+            role="button"
+            tabindex="0"
+            :aria-label="`View details for ${project.name}`"
+            @click="showProjectDetails(project)"
+            @keydown.enter="showProjectDetails(project)"
+            @keydown.space.prevent="showProjectDetails(project)"
+          >
+            <div class="relative flex h-48 items-center justify-center overflow-hidden border-b-[3px] border-ink" :class="project.artClass">
+              <div class="absolute inset-0 speedlines-bg opacity-30"></div>
+              <div class="absolute -left-10 top-5 h-24 w-24 rotate-45 border-[3px] border-ink opacity-30"></div>
+              <div class="absolute -bottom-12 -right-8 h-32 w-32 rounded-full border-[3px] border-ink opacity-30"></div>
+              <span class="absolute left-4 top-4 border-2 border-ink bg-panel px-2 py-1 font-display text-sm uppercase tracking-wide text-ink shadow-manga-sm">
+                File 0{{ project.id }}
+              </span>
+              <span class="action-word relative text-6xl" :class="project.actionTextClass">{{ project.action }}</span>
             </div>
+
             <div class="p-6">
-              <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-2">{{ project.name }}</h3>
-              <p class="text-sm text-gray-700 dark:text-gray-400 mb-4 line-clamp-2">{{ project.description }}</p>
-              <div class="flex flex-wrap gap-2 mb-4">
-                <span v-for="(tech, index) in project.technologies.slice(0, 3)" :key="index" class="bg-primary-50 dark:bg-primary-900 text-primary-700 dark:text-primary-400 px-2 py-1 rounded-full text-xs">
+              <h2 class="text-4xl">{{ project.name }}</h2>
+              <p class="mt-3 min-h-20 text-sm font-semibold leading-relaxed text-muted">
+                {{ project.description }}
+              </p>
+
+              <div class="mt-5 flex flex-wrap gap-2">
+                <span v-for="tech in project.technologies.slice(0, 3)" :key="tech" class="manga-chip">
                   {{ tech }}
                 </span>
-                <span v-if="project.technologies.length > 3" class="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-400 px-2 py-1 rounded-full text-xs">
+                <span v-if="project.technologies.length > 3" class="manga-chip manga-chip-accent">
                   +{{ project.technologies.length - 3 }} more
                 </span>
               </div>
-              <div class="flex justify-between items-center">
-                <span class="text-sm text-gray-500 dark:text-gray-400">{{ t('projects.role') }}: {{ project.role }}</span>
-                <button class="text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-200 text-sm font-medium">
-                  View Details
-                </button>
+
+              <div class="mt-6 flex items-center justify-between gap-4 border-t-2 border-dashed border-ink pt-4">
+                <span class="text-xs font-extrabold uppercase tracking-widest text-muted">{{ project.role }}</span>
+                <span class="font-display text-xl uppercase tracking-wide text-manga-red">Open file →</span>
               </div>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Project Modal -->
-    <div v-if="selectedProject" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 px-4">
-      <div class="bg-white dark:bg-gray-800 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto transition-colors duration-200">
-        <div class="p-6">
-          <div class="flex justify-between items-start mb-6">
-            <h2 class="text-2xl font-bold text-gray-900 dark:text-white">{{ selectedProject.name }}</h2>
-            <button @click="closeProjectDetails" class="text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200">
-              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-              </svg>
-            </button>
+    <div
+      v-if="selectedProject"
+      class="fixed inset-0 z-[90] flex items-center justify-center bg-black/70 px-4 py-8 backdrop-blur-sm"
+      @click.self="closeProjectDetails"
+    >
+      <article
+        class="manga-panel max-h-[90vh] w-full max-w-4xl overflow-y-auto"
+        role="dialog"
+        aria-modal="true"
+        :aria-labelledby="`project-${selectedProject.id}-title`"
+      >
+        <div class="relative flex min-h-40 items-center justify-center overflow-hidden border-b-[3px] border-ink px-6 py-10" :class="selectedProject.artClass">
+          <div class="absolute inset-0 speedlines-bg opacity-30"></div>
+          <div class="relative text-center">
+            <span class="manga-kicker">Case file 0{{ selectedProject.id }}</span>
+            <h2 :id="`project-${selectedProject.id}-title`" class="manga-title mt-4 text-5xl md:text-7xl">
+              {{ selectedProject.name }}
+            </h2>
           </div>
-          
-          <div class="mb-6 h-64 bg-gray-200 dark:bg-gray-700 rounded-lg flex items-center justify-center">
-            <!-- Replace with actual project image -->
-            <svg class="w-24 h-24 text-gray-400 dark:text-gray-500" fill="currentColor" viewBox="0 0 20 20">
-              <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd" />
+          <button
+            type="button"
+            class="absolute right-4 top-4 flex h-11 w-11 items-center justify-center border-2 border-ink bg-panel text-ink shadow-manga-sm transition-transform hover:-rotate-6"
+            aria-label="Close project details"
+            @click="closeProjectDetails"
+          >
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12" />
             </svg>
+          </button>
+        </div>
+
+        <div class="p-6 md:p-8">
+          <div class="speech-bubble speech-bubble-top p-5">
+            <h3 class="text-3xl">Mission briefing</h3>
+            <p class="mt-3 text-sm font-semibold leading-relaxed text-muted md:text-base">
+              {{ selectedProject.description }}
+            </p>
           </div>
-          
-          <div class="mb-6">
-            <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Description</h3>
-            <p class="text-sm text-gray-700 dark:text-gray-300">{{ selectedProject.description }}</p>
+
+          <div class="mt-10 grid gap-8 md:grid-cols-2">
+            <section>
+              <h3 class="text-3xl">Key moves</h3>
+              <ul class="mt-4 space-y-3">
+                <li v-for="feature in selectedProject.features" :key="feature" class="flex items-start gap-3">
+                  <span class="mt-1.5 h-3 w-3 shrink-0 border-2 border-ink bg-manga-red"></span>
+                  <span class="text-sm font-semibold leading-relaxed text-muted">{{ feature }}</span>
+                </li>
+              </ul>
+            </section>
+
+            <section>
+              <h3 class="text-3xl">Technologies</h3>
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span v-for="tech in selectedProject.technologies" :key="tech" class="manga-chip">
+                  {{ tech }}
+                </span>
+              </div>
+
+              <h3 class="mt-8 text-3xl">Role</h3>
+              <p class="mt-3 font-hand text-3xl font-bold text-manga-red">{{ selectedProject.role }}</p>
+            </section>
           </div>
-          
-          <div class="mb-6">
-            <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">Key Features</h3>
-            <ul class="list-disc pl-5 space-y-2">
-              <li v-for="(feature, index) in selectedProject.features" :key="index" class="text-sm text-gray-700 dark:text-gray-300">
-                {{ feature }}
-              </li>
-            </ul>
-          </div>
-          
-          <div class="mb-6">
-            <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">{{ t('projects.technologies') }}</h3>
-            <div class="flex flex-wrap gap-2">
-              <span v-for="(tech, index) in selectedProject.technologies" :key="index" class="bg-primary-50 dark:bg-primary-900 text-primary-700 dark:text-primary-400 px-3 py-1 rounded-full text-sm">
-                {{ tech }}
-              </span>
-            </div>
-          </div>
-          
-          <div class="mb-6">
-            <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">{{ t('projects.role') }}</h3>
-            <p class="text-sm text-gray-700 dark:text-gray-300">{{ selectedProject.role }}</p>
-          </div>
-          
-          <div class="flex justify-end">
-            <button @click="closeProjectDetails" class="btn btn-primary">
-              Close
+
+          <div class="mt-10 flex justify-end border-t-2 border-dashed border-ink pt-6">
+            <button type="button" class="btn btn-primary" @click="closeProjectDetails">
+              Close file
             </button>
           </div>
         </div>
-      </div>
+      </article>
     </div>
 
-    <!-- Call to Action -->
-    <section class="py-16 bg-primary-50 dark:bg-primary-900 transition-colors duration-200">
-      <div class="container mx-auto px-8 text-center">
-        <h2 class="text-3xl font-bold mb-4 text-gray-900 dark:text-white">Interested in working together?</h2>
-        <p class="text-sm mb-8 text-gray-700 dark:text-gray-300 max-w-2xl mx-auto">
-          I'm always open to discussing new projects and opportunities. Feel free to reach out!
+    <section class="relative overflow-hidden border-t-[3px] border-ink bg-panel py-16 transition-colors duration-300 md:py-20">
+      <div class="pointer-events-none absolute inset-0 halftone-bg opacity-20"></div>
+      <div class="container relative text-center">
+        <span class="manga-kicker rotate-sticker-reverse">Team-up request</span>
+        <h2 class="manga-title mx-auto mt-5 max-w-3xl text-5xl md:text-7xl">Interested in working together?</h2>
+        <p class="mx-auto mt-5 max-w-2xl text-base font-semibold leading-relaxed text-muted md:text-lg">
+          I am always open to discussing new projects and opportunities. Feel free to reach out!
         </p>
-        <NuxtLink to="/contact" class="btn btn-primary">
-          {{ t('nav.contact') }}
+        <NuxtLink to="/contact" class="btn btn-primary mt-9">
+          Contact me
         </NuxtLink>
       </div>
     </section>

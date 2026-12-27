@@ -1,3 +1,20 @@
+<script setup lang="ts">
+const loadingSpinner = ref<{ start: () => void; finish: () => void } | null>(null);
+
+onMounted(() => {
+  const router = useRouter();
+
+  router.beforeResolve((to, from, next) => {
+    loadingSpinner.value?.start();
+    next();
+  });
+
+  router.afterEach(() => {
+    loadingSpinner.value?.finish();
+  });
+});
+</script>
+
 <template>
   <div>
     <LoadingSpinner ref="loadingSpinner" />
@@ -6,22 +23,3 @@
     </NuxtLayout>
   </div>
 </template>
-
-<script setup lang="ts">
-const loadingSpinner = ref()
-
-onMounted(() => {
-  const router = useRouter()
-
-  router.beforeResolve((to, from, next) => {
-    console.log('Navigation started:', to.path)
-    loadingSpinner.value?.useLoading().start()
-    next()
-  })
-
-  router.afterEach((to) => {
-    console.log('Navigation completed:', to.path)
-    loadingSpinner.value?.useLoading().finish();
-  })
-})
-</script>

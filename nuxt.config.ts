@@ -2,10 +2,19 @@
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: true },
-  
-  // App Head configuration
+
   app: {
     head: {
+      htmlAttrs: {
+        lang: 'en'
+      },
+      title: 'Chiranjeeb Gogoi - Software Engineer',
+      meta: [
+        {
+          name: 'description',
+          content: 'Portfolio of Chiranjeeb Gogoi, a full-stack software engineer specializing in Laravel, Vue.js, PHP, and MySQL.'
+        }
+      ],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
@@ -15,42 +24,16 @@ export default defineNuxtConfig({
     }
   },
 
-  // Enable modules
-  modules: [
-    '@nuxtjs/i18n',
-    '@nuxtjs/color-mode'
-  ],
-  
-  // Configure CSS
+  modules: ['@nuxtjs/color-mode'],
+
   css: ['~/assets/css/main.css'],
-  
-  // Configure i18n for multilingual support
-  i18n: {
-    customRoutes: 'config',
-    defaultLocale: 'en',
-    detectBrowserLanguage: {
-      useCookie: true,
-      cookieKey: 'i18n_redirected',
-      redirectOn: 'root',
-      alwaysRedirect: true,
-      cookieSecure: false,
-      cookieCrossOrigin: false,
-      cookieDomain: null,
-    },
-    strategy: 'prefix_except_default',
-    types: 'composition',
-    vueI18n: './plugins/i18n.ts',
-    locales: ['en', 'hi', 'as']
-  },
-  
-  // Color mode configuration
+
   colorMode: {
-    preference: 'dark',
-    fallback: 'dark',
+    preference: 'light',
+    fallback: 'light',
     classSuffix: '',
   },
-  
-  // PostCSS configuration
+
   postcss: {
     plugins: {
       tailwindcss: {},
