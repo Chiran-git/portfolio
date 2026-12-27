@@ -1,3 +1,19 @@
+const portfolioRoutes = ['', '/skills', '/experience', '/education', '/projects', '/contact'];
+
+const legacyLocaleRedirects = Object.fromEntries(
+  ['hi', 'as'].flatMap((locale) =>
+    portfolioRoutes.flatMap((route) => {
+      const to = route || '/';
+      const localePath = `/${locale}${route}`;
+
+      return [
+        [localePath, { redirect: { to, statusCode: 301 as const } }],
+        [`${localePath}/`, { redirect: { to, statusCode: 301 as const } }]
+      ];
+    })
+  )
+);
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
@@ -28,12 +44,7 @@ export default defineNuxtConfig({
 
   css: ['~/assets/css/main.css'],
 
-  routeRules: {
-    '/hi': { redirect: { to: '/', statusCode: 301 } },
-    '/hi/**': { redirect: { to: '/**', statusCode: 301 } },
-    '/as': { redirect: { to: '/', statusCode: 301 } },
-    '/as/**': { redirect: { to: '/**', statusCode: 301 } }
-  },
+  routeRules: legacyLocaleRedirects,
 
   colorMode: {
     preference: 'light',
