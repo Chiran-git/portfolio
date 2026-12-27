@@ -29,7 +29,7 @@ withDefaults(defineProps<Props>(), {
     <div class="container relative">
       <div v-scroll-reveal class="max-w-4xl">
         <span class="anime-kicker tilt-sticker">{{ eyebrow }}</span>
-        <h1 class="anime-title mt-6 text-5xl md:text-7xl">{{ title }}</h1>
+        <h1 class="anime-title mt-6 text-4xl sm:text-5xl md:text-7xl">{{ title }}</h1>
         <div class="gradient-divider mt-7"></div>
         <p v-if="description" class="mt-7 max-w-3xl text-base font-semibold leading-relaxed text-muted md:text-lg">
           {{ description }}

@@ -69,7 +69,7 @@ const skillPreviews = [
       <div class="container relative grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr]">
         <div v-scroll-reveal>
           <span class="anime-kicker tilt-sticker">Episode 01: Hero opening</span>
-          <h1 class="anime-title mt-7 text-5xl sm:text-6xl lg:text-7xl xl:text-8xl">
+          <h1 class="anime-title mt-7 text-4xl sm:text-6xl lg:text-7xl xl:text-8xl">
             Hello, I'm
             <span class="mt-2 block text-anime-pink">Chiranjeeb Gogoi</span>
           </h1>
