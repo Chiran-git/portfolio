@@ -126,7 +126,7 @@ const experiences = [
           <div v-scroll-reveal class="flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
             <div>
               <span class="anime-kicker tilt-sticker-reverse">Core competencies</span>
-              <h2 class="anime-title mt-5 text-4xl md:text-6xl">Ability Set</h2>
+              <h2 class="anime-title mt-5 text-3xl sm:text-4xl md:text-6xl">Ability Set</h2>
             </div>
             <span class="anime-burst hidden -rotate-6 text-5xl lg:block">COMBO!</span>
           </div>
@@ -150,7 +150,7 @@ const experiences = [
         <div class="mt-20">
           <div v-scroll-reveal>
             <span class="anime-kicker">Work experience</span>
-            <h2 class="anime-title mt-5 text-4xl md:text-6xl">Adventure Log</h2>
+            <h2 class="anime-title mt-5 text-3xl sm:text-4xl md:text-6xl">Adventure Log</h2>
           </div>
 
           <div class="relative mt-12 max-w-5xl">
@@ -201,7 +201,7 @@ const experiences = [
       <div class="pointer-events-none absolute -right-24 top-0 h-64 w-64 rounded-full bg-anime-violet/20 blur-3xl"></div>
       <div class="container relative text-center" v-scroll-reveal>
         <span class="anime-kicker tilt-sticker">Flashback complete</span>
-        <h2 class="anime-title mx-auto mt-5 max-w-3xl text-4xl md:text-6xl">Interested in my background?</h2>
+        <h2 class="anime-title mx-auto mt-5 max-w-3xl text-3xl sm:text-4xl md:text-6xl">Interested in my background?</h2>
         <p class="mx-auto mt-5 max-w-2xl text-base font-semibold leading-relaxed text-muted md:text-lg">
           Learn more about my education and the projects I have worked on throughout my career.
         </p>

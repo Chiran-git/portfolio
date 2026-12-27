@@ -49,7 +49,7 @@ const educations = [
       <div class="container relative">
         <div v-scroll-reveal class="mx-auto max-w-3xl text-center">
           <span class="anime-kicker tilt-sticker-reverse">Training montage</span>
-          <h2 class="anime-title mt-5 text-4xl md:text-6xl">Academic Background</h2>
+          <h2 class="anime-title mt-5 text-3xl sm:text-4xl md:text-6xl">Academic Background</h2>
           <div class="gradient-divider mx-auto mt-6"></div>
         </div>
 
@@ -104,7 +104,7 @@ const educations = [
       <div class="pointer-events-none absolute inset-0 aurora-bg opacity-70"></div>
       <div class="container relative text-center" v-scroll-reveal>
         <span class="anime-kicker tilt-sticker">Next episode</span>
-        <h2 class="anime-title mx-auto mt-5 max-w-3xl text-4xl md:text-6xl">Want to see my work?</h2>
+        <h2 class="anime-title mx-auto mt-5 max-w-3xl text-3xl sm:text-4xl md:text-6xl">Want to see my work?</h2>
         <p class="mx-auto mt-5 max-w-2xl text-base font-semibold leading-relaxed text-muted md:text-lg">
           Check out the projects I have worked on throughout my career.
         </p>

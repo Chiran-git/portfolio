@@ -145,7 +145,7 @@ const skillPreviews = [
       <div class="container">
         <div v-scroll-reveal class="mx-auto max-w-3xl text-center">
           <span class="anime-kicker tilt-sticker-reverse">Hero stats</span>
-          <h2 class="anime-title mt-5 text-4xl md:text-6xl">Professional Summary</h2>
+          <h2 class="anime-title mt-5 text-3xl sm:text-4xl md:text-6xl">Professional Summary</h2>
           <div class="gradient-divider mx-auto mt-6"></div>
         </div>
 
@@ -174,7 +174,7 @@ const skillPreviews = [
         <div v-scroll-reveal class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <div>
             <span class="anime-kicker">Signature techniques</span>
-            <h2 class="anime-title mt-5 text-4xl md:text-6xl">Skills Arsenal</h2>
+            <h2 class="anime-title mt-5 text-3xl sm:text-4xl md:text-6xl">Skills Arsenal</h2>
           </div>
           <NuxtLink to="/skills" class="btn btn-outline">
             Open full ability sheet

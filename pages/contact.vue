@@ -139,7 +139,7 @@ const submitForm = async () => {
                   </svg>
                 </div>
                 <div>
-                  <h2 class="text-3xl">Message sent successfully!</h2>
+                  <h2 class="text-2xl sm:text-3xl">Message sent successfully!</h2>
                   <p class="mt-3 text-sm font-bold leading-relaxed">
                     Thank you for reaching out. I will get back to you as soon as possible.
                   </p>

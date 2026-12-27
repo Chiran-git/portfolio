@@ -180,7 +180,7 @@ onBeforeUnmount(() => {
             </div>
 
             <div class="p-6">
-              <h2 class="text-3xl">{{ project.name }}</h2>
+              <h2 class="text-2xl sm:text-3xl">{{ project.name }}</h2>
               <p class="mt-3 min-h-20 text-sm font-semibold leading-relaxed text-muted">
                 {{ project.description }}
               </p>
@@ -221,7 +221,7 @@ onBeforeUnmount(() => {
           <div class="absolute inset-0 motionlines-bg opacity-30"></div>
           <div class="relative text-center">
             <span class="anime-kicker">Quest file 0{{ selectedProject.id }}</span>
-            <h2 :id="`project-${selectedProject.id}-title`" class="anime-title mt-4 text-4xl md:text-6xl">
+            <h2 :id="`project-${selectedProject.id}-title`" class="anime-title mt-4 text-3xl sm:text-4xl md:text-6xl">
               {{ selectedProject.name }}
             </h2>
           </div>
@@ -284,7 +284,7 @@ onBeforeUnmount(() => {
       <div class="pointer-events-none absolute -right-20 top-0 h-64 w-64 rounded-full bg-anime-cyan/20 blur-3xl"></div>
       <div class="container relative text-center" v-scroll-reveal>
         <span class="anime-kicker tilt-sticker-reverse">Team-up request</span>
-        <h2 class="anime-title mx-auto mt-5 max-w-3xl text-4xl md:text-6xl">Interested in working together?</h2>
+        <h2 class="anime-title mx-auto mt-5 max-w-3xl text-3xl sm:text-4xl md:text-6xl">Interested in working together?</h2>
         <p class="mx-auto mt-5 max-w-2xl text-base font-semibold leading-relaxed text-muted md:text-lg">
           I am always open to discussing new projects and opportunities. Feel free to reach out!
         </p>

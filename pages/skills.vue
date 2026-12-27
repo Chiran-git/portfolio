@@ -166,7 +166,7 @@ const supportGroups = [
       <div class="container relative">
         <div v-scroll-reveal class="mx-auto max-w-3xl text-center">
           <span class="anime-kicker tilt-sticker">Support abilities</span>
-          <h2 class="anime-title mt-5 text-4xl md:text-6xl">Support Loadout</h2>
+          <h2 class="anime-title mt-5 text-3xl sm:text-4xl md:text-6xl">Support Loadout</h2>
           <div class="gradient-divider mx-auto mt-6"></div>
         </div>
 
