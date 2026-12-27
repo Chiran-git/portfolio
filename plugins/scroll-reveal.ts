@@ -44,7 +44,8 @@ export default defineNuxtPlugin((nuxtApp) => {
     getSSRProps(binding: DirectiveBinding<ScrollRevealValue>) {
       return {
         class: 'scroll-reveal',
-        style: `--reveal-delay: ${getDelay(binding.value)}ms`
+        style: `--reveal-delay: ${getDelay(binding.value)}ms`,
+        'data-allow-mismatch': 'class,style'
       };
     },
     mounted(el: HTMLElement, binding: DirectiveBinding<ScrollRevealValue>) {
