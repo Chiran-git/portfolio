@@ -111,7 +111,7 @@ const skillPreviews = [
           <div class="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-anime-cyan/40 blur-2xl"></div>
           <div class="absolute -bottom-8 -left-8 h-28 w-28 rounded-full bg-anime-pink/40 blur-2xl"></div>
 
-          <div class="anime-card anime-card-hover relative overflow-hidden rounded-[2rem]">
+          <div class="anime-card anime-card-hover relative z-10 overflow-hidden rounded-[2rem]">
             <img
               :src="portraitImage"
               alt="Portrait of Chiranjeeb Gogoi"
@@ -131,7 +131,7 @@ const skillPreviews = [
             <span class="anime-burst animate-float text-5xl">BUILD!</span>
           </div>
 
-          <figure class="absolute -bottom-9 -left-8 hidden w-44 rotate-[-7deg] overflow-hidden rounded-3xl border-[3px] border-ink bg-panel shadow-anime-sm md:block">
+          <figure class="absolute -bottom-9 -left-24 z-0 hidden w-44 rotate-[-7deg] overflow-hidden rounded-3xl border-[3px] border-ink bg-panel shadow-anime-sm md:block">
             <img :src="heroRoadImage" alt="Motorcycle journey through green hills" class="anime-photo h-28 w-full object-cover" />
             <figcaption class="border-t-2 border-ink px-3 py-2 text-center font-hand text-xl font-bold text-ink">
               off-duty arc
