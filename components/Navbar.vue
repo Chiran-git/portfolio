@@ -44,13 +44,13 @@ const closeMenu = () => {
   <nav class="sticky top-0 z-50 border-b-[3px] border-ink bg-paper/95 backdrop-blur-xl transition-colors duration-300">
     <div class="pointer-events-none absolute inset-0 starscape-bg opacity-20"></div>
     <div class="container relative">
-      <div class="flex h-20 items-center justify-between gap-4">
-        <NuxtLink to="/" class="group flex min-w-0 items-center gap-3" @click="closeMenu">
-          <span class="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border-[3px] border-ink bg-panel shadow-anime-sm transition-transform duration-200 group-hover:-rotate-6">
+      <div class="flex h-20 items-center justify-between gap-2 sm:gap-4">
+        <NuxtLink to="/" class="group flex min-w-0 items-center gap-2 sm:gap-3" @click="closeMenu">
+          <span class="relative h-10 w-10 shrink-0 overflow-hidden rounded-full border-[3px] border-ink bg-panel shadow-anime-sm transition-transform duration-200 group-hover:-rotate-6 sm:h-12 sm:w-12">
             <img :src="portraitImage" alt="Chiranjeeb Gogoi" class="h-full w-full object-cover anime-photo" />
           </span>
           <span class="min-w-0">
-            <span class="block font-display text-xl uppercase leading-none tracking-normal text-ink">Chiranjeeb</span>
+            <span class="block font-display text-lg uppercase leading-none tracking-normal text-ink sm:text-xl">Chiranjeeb</span>
             <span class="mt-1 block text-[10px] font-extrabold uppercase tracking-[0.28em] text-muted">Anime &amp; Code</span>
           </span>
         </NuxtLink>
