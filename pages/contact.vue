@@ -34,7 +34,7 @@ const submitForm = async (event: Event) => {
       }
     });
 
-    const response = await fetch(formElement.action, {
+    const response = await fetch('/__forms.html', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: body.toString()
@@ -175,9 +175,7 @@ const submitForm = async (event: Event) => {
               v-else
               name="contact"
               method="POST"
-              action="/contact-success.html"
-              data-netlify="true"
-              netlify-honeypot="bot-field"
+              action="/contact-success"
               class="space-y-6"
               @submit.prevent="submitForm"
             >
