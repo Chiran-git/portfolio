@@ -8,7 +8,7 @@ interface Props {
 
 withDefaults(defineProps<Props>(), {
   description: '',
-  eyebrow: 'Anime portfolio',
+  eyebrow: 'Portfolio',
   actionWord: 'SPARK!'
 });
 </script>

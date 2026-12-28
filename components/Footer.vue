@@ -12,7 +12,7 @@ const currentYear = new Date().getFullYear();
       <div class="flex flex-col items-center justify-between gap-8 md:flex-row">
         <div class="text-center md:text-left">
           <p class="font-display text-3xl uppercase tracking-wide">Chiranjeeb</p>
-          <p class="mt-2 text-sm font-semibold uppercase tracking-[0.24em] opacity-80">Anime energy &amp; production-ready code</p>
+          <p class="mt-2 text-sm font-semibold uppercase tracking-[0.24em] opacity-80">Creative energy &amp; production-ready code</p>
           <p class="mt-3 text-sm opacity-75">&copy; {{ currentYear }} All rights reserved.</p>
         </div>
 

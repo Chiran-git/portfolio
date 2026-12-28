@@ -51,7 +51,7 @@ const closeMenu = () => {
           </span>
           <span class="min-w-0">
             <span class="block font-display text-lg uppercase leading-none tracking-normal text-ink sm:text-xl">Chiranjeeb</span>
-            <span class="mt-1 block text-[10px] font-extrabold uppercase tracking-[0.28em] text-muted">Anime &amp; Code</span>
+            <span class="mt-1 block text-[10px] font-extrabold uppercase tracking-[0.28em] text-muted">Fullstack</span>
           </span>
         </NuxtLink>
 
