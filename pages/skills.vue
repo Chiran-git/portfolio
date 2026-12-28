@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { useHead } from '#imports';
 import PageHeader from '@/components/PageHeader.vue';
+import TechWatermarkField from '@/components/TechWatermarkField.vue';
+import type { TechIconName } from '@/types/tech-icons';
 
 useHead({
   title: 'Skills - Chiranjeeb Gogoi'
@@ -19,6 +21,7 @@ interface CoreSkillSection {
   description: string;
   features: string[];
   skills: Skill[];
+  watermarks: TechIconName[];
 }
 
 const coreSkillSections: CoreSkillSection[] = [
@@ -44,7 +47,8 @@ const coreSkillSections: CoreSkillSection[] = [
       { name: 'Vue.js', level: 78 },
       { name: 'HTML5', level: 95 },
       { name: 'CSS3', level: 88 }
-    ]
+    ],
+    watermarks: ['react', 'typescript', 'javascript', 'vue']
   },
   {
     title: 'Backend & APIs',
@@ -70,7 +74,8 @@ const coreSkillSections: CoreSkillSection[] = [
       { name: 'PostgreSQL', level: 76 },
       { name: 'MongoDB', level: 74 },
       { name: 'Redis', level: 72 }
-    ]
+    ],
+    watermarks: ['laravel', 'spring', 'node', 'database']
   }
 ];
 
@@ -121,6 +126,7 @@ const supportGroups = [
       eyebrow="Ability scan"
       action-word="LEVEL UP!"
       description="Over 9 years of experience across frontend engineering, backend APIs, cloud platforms, performance optimization, and delivery workflows. Here is the full technical arsenal."
+      :watermarks="['react', 'database', 'cloud']"
     />
 
     <section
@@ -130,6 +136,7 @@ const supportGroups = [
       :class="sectionIndex % 2 === 0 ? 'bg-paper' : 'border-y-[3px] border-ink bg-panel'"
     >
       <div class="pointer-events-none absolute inset-0 starscape-bg opacity-15"></div>
+      <TechWatermarkField :icons="section.watermarks" />
       <div class="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full blur-3xl" :class="sectionIndex % 2 === 0 ? 'bg-anime-pink/20' : 'bg-anime-cyan/20'"></div>
       <div class="container relative grid items-center gap-10 lg:grid-cols-2">
         <div v-scroll-reveal :class="sectionIndex % 2 === 0 ? '' : 'lg:order-2'">
@@ -179,6 +186,7 @@ const supportGroups = [
 
     <section class="section relative overflow-hidden bg-paper transition-colors duration-300">
       <div class="pointer-events-none absolute inset-0 aurora-bg opacity-80"></div>
+      <TechWatermarkField :icons="['cloud', 'docker', 'git', 'testing', 'performance']" />
       <div class="container relative">
         <div v-scroll-reveal class="mx-auto max-w-3xl text-center">
           <span class="anime-kicker tilt-sticker">Support abilities</span>
@@ -219,6 +227,7 @@ const supportGroups = [
 
     <section class="relative overflow-hidden border-t-[3px] border-ink bg-gradient-to-br from-anime-amber via-anime-rose to-anime-pink py-16 text-[#241a3f]">
       <div class="pointer-events-none absolute inset-0 starscape-bg opacity-20"></div>
+      <TechWatermarkField :icons="['code', 'api', 'cloud']" compact />
       <div class="container relative text-center" v-scroll-reveal>
         <span class="anime-kicker border-[#241a3f] shadow-none">Combo move</span>
         <h2 class="mx-auto mt-5 max-w-3xl font-display text-4xl uppercase leading-none tracking-normal md:text-6xl">

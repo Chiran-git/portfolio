@@ -1,15 +1,20 @@
 <script setup lang="ts">
+import TechWatermarkField from '@/components/TechWatermarkField.vue';
+import type { TechIconName } from '@/types/tech-icons';
+
 interface Props {
   title: string;
   description?: string;
   eyebrow?: string;
   actionWord?: string;
+  watermarks?: TechIconName[];
 }
 
 withDefaults(defineProps<Props>(), {
   description: '',
   eyebrow: 'Portfolio',
-  actionWord: 'SPARK!'
+  actionWord: 'SPARK!',
+  watermarks: () => []
 });
 </script>
 
@@ -18,6 +23,7 @@ withDefaults(defineProps<Props>(), {
     <div class="pointer-events-none absolute inset-x-0 top-0 h-2 rainbow-sweep-bg"></div>
     <div class="pointer-events-none absolute inset-0 starscape-bg opacity-30"></div>
     <div class="pointer-events-none absolute inset-0 motionlines-bg opacity-15"></div>
+    <TechWatermarkField v-if="watermarks.length" :icons="watermarks" compact />
     <div class="pointer-events-none absolute -left-24 top-10 h-56 w-56 rounded-full bg-anime-pink/20 blur-3xl"></div>
     <div class="pointer-events-none absolute -right-20 bottom-0 h-64 w-64 rounded-full bg-anime-cyan/20 blur-3xl"></div>
     <div class="pointer-events-none absolute right-10 top-8 hidden rotate-12 md:block">

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useHead } from '#imports';
+import TechWatermarkField from '@/components/TechWatermarkField.vue';
 import heroRoadImage from '~/assets/images/hero-anime.webp';
 import portraitImage from '~/assets/images/portrait-forest.webp';
 
@@ -61,6 +62,7 @@ const skillPreviews = [
     <section class="relative overflow-hidden border-b-[3px] border-ink bg-paper py-14 transition-colors duration-300 md:py-20">
       <div class="pointer-events-none absolute inset-0 starscape-bg opacity-25"></div>
       <div class="pointer-events-none absolute inset-0 aurora-bg"></div>
+      <TechWatermarkField :icons="['react', 'typescript', 'cloud']" compact />
       <div class="pointer-events-none absolute inset-x-0 top-0 h-3 rainbow-sweep-bg opacity-90"></div>
       <span class="pointer-events-none absolute left-[6%] top-20 animate-sparkle font-display text-4xl text-anime-pink">✦</span>
       <span class="pointer-events-none absolute bottom-16 left-[42%] animate-sparkle font-display text-3xl text-anime-cyan">✧</span>
@@ -141,8 +143,9 @@ const skillPreviews = [
       </div>
     </section>
 
-    <section class="section bg-paper transition-colors duration-300">
-      <div class="container">
+    <section class="section relative overflow-hidden bg-paper transition-colors duration-300">
+      <TechWatermarkField :icons="['code', 'api', 'performance']" compact />
+      <div class="container relative">
         <div v-scroll-reveal class="mx-auto max-w-3xl text-center">
           <span class="anime-kicker tilt-sticker-reverse">Hero stats</span>
           <h2 class="anime-title mt-5 text-3xl sm:text-4xl md:text-6xl">Professional Summary</h2>
@@ -169,6 +172,7 @@ const skillPreviews = [
 
     <section class="section relative overflow-hidden border-y-[3px] border-ink bg-panel transition-colors duration-300">
       <div class="pointer-events-none absolute inset-0 motionlines-bg opacity-10"></div>
+      <TechWatermarkField :icons="['vue', 'laravel', 'docker']" compact />
       <div class="pointer-events-none absolute -right-24 top-0 h-72 w-72 rounded-full bg-anime-cyan/20 blur-3xl"></div>
       <div class="container relative">
         <div v-scroll-reveal class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
@@ -211,6 +215,7 @@ const skillPreviews = [
 
     <section class="relative overflow-hidden border-t-[3px] border-ink bg-gradient-to-br from-anime-pink via-anime-violet to-anime-indigo py-16 text-white md:py-20">
       <div class="pointer-events-none absolute inset-0 motionlines-bg opacity-25"></div>
+      <TechWatermarkField :icons="['chat', 'cloud', 'mobile']" tone="light" compact />
       <div class="pointer-events-none absolute -left-20 top-0 h-64 w-64 rounded-full bg-white/15 blur-3xl"></div>
       <div class="container relative text-center" v-scroll-reveal>
         <span class="inline-block rounded-full border-2 border-white bg-[#171b4d] px-4 py-1.5 font-display text-xs uppercase tracking-widest text-white shadow-[4px_4px_0_#22d3ee]">
