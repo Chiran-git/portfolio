@@ -10,7 +10,7 @@ useHead({
 const form = ref({
   name: '',
   email: '',
-  subject: '',
+  topic: '',
   message: ''
 });
 
@@ -18,18 +18,36 @@ const isSubmitting = ref(false);
 const isSubmitted = ref(false);
 const errorMessage = ref('');
 
-const submitForm = async () => {
+const submitForm = async (event: Event) => {
   isSubmitting.value = true;
   errorMessage.value = '';
 
   try {
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    const formElement = event.target as HTMLFormElement;
+    const formData = new FormData(formElement);
+    const body = new URLSearchParams();
+
+    formData.forEach((value, key) => {
+      if (typeof value === 'string') {
+        body.append(key, value);
+      }
+    });
+
+    const response = await fetch(formElement.action, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body.toString()
+    });
+
+    if (!response.ok) {
+      throw new Error(`Form submission failed with status ${response.status}`);
+    }
 
     isSubmitted.value = true;
     form.value = {
       name: '',
       email: '',
-      subject: '',
+      topic: '',
       message: ''
     };
   } catch (error) {
@@ -150,7 +168,24 @@ const submitForm = async () => {
               </div>
             </div>
 
-            <form v-else class="space-y-6" @submit.prevent="submitForm">
+            <form
+              v-else
+              name="contact"
+              method="POST"
+              action="/contact-success.html"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
+              class="space-y-6"
+              @submit.prevent="submitForm"
+            >
+              <input type="hidden" name="form-name" value="contact" />
+              <input type="hidden" name="subject" value="Portfolio contact from %{formName} (%{submissionId})" />
+              <p class="netlify-honeypot" aria-hidden="true">
+                <label>
+                  Don’t fill this out if you’re human:
+                  <input name="bot-field" type="text" tabindex="-1" autocomplete="off" />
+                </label>
+              </p>
               <div class="flex flex-col items-start justify-between gap-4 border-b-[3px] border-ink pb-6 sm:flex-row sm:items-center">
                 <div>
                   <span class="anime-kicker">Message scene</span>
@@ -169,6 +204,7 @@ const submitForm = async () => {
                   <input
                     id="name"
                     v-model="form.name"
+                    name="name"
                     type="text"
                     required
                     class="anime-input"
@@ -181,6 +217,7 @@ const submitForm = async () => {
                   <input
                     id="email"
                     v-model="form.email"
+                    name="email"
                     type="email"
                     required
                     class="anime-input"
@@ -193,7 +230,8 @@ const submitForm = async () => {
                 <label for="subject" class="anime-label">Subject</label>
                 <input
                   id="subject"
-                  v-model="form.subject"
+                  v-model="form.topic"
+                  name="topic"
                   type="text"
                   required
                   class="anime-input"
@@ -206,6 +244,7 @@ const submitForm = async () => {
                 <textarea
                   id="message"
                   v-model="form.message"
+                  name="message"
                   rows="6"
                   required
                   class="anime-input resize-y"
