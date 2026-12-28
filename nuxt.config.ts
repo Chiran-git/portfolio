@@ -1,56 +1,70 @@
+const portfolioRoutes = ['', '/skills', '/experience', '/education', '/projects', '/contact'];
+
+const legacyLocaleRedirects = Object.fromEntries(
+  ['hi', 'as'].flatMap((locale) =>
+    portfolioRoutes.flatMap((route) => {
+      const to = route || '/';
+      const localePath = `/${locale}${route}`;
+
+      return [
+        [localePath, { redirect: { to, statusCode: 301 as const } }],
+        [`${localePath}/`, { redirect: { to, statusCode: 301 as const } }]
+      ];
+    })
+  )
+);
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: true },
-  
-  // App Head configuration
+
   app: {
     head: {
+      htmlAttrs: {
+        lang: 'en'
+      },
+      title: 'Chiranjeeb Gogoi - Full Stack Engineer',
+      meta: [
+        {
+          name: 'description',
+          content: 'Portfolio of Chiranjeeb Gogoi, a Full Stack Engineer with 9+ years of experience in React, TypeScript, Laravel, Spring Boot, and cloud platforms.'
+        }
+      ],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
         { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
         { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' }
+      ],
+      noscript: [
+        `<style>
+          .scroll-reveal {
+            opacity: 1 !important;
+            scale: 1 !important;
+            translate: 0 0 !important;
+          }
+
+          .skill-bar-thumb {
+            scale: 1 1 !important;
+          }
+        </style>`
       ]
     }
   },
 
-  // Enable modules
-  modules: [
-    '@nuxtjs/i18n',
-    '@nuxtjs/color-mode'
-  ],
-  
-  // Configure CSS
+  modules: ['@nuxtjs/color-mode'],
+
   css: ['~/assets/css/main.css'],
-  
-  // Configure i18n for multilingual support
-  i18n: {
-    customRoutes: 'config',
-    defaultLocale: 'en',
-    detectBrowserLanguage: {
-      useCookie: true,
-      cookieKey: 'i18n_redirected',
-      redirectOn: 'root',
-      alwaysRedirect: true,
-      cookieSecure: false,
-      cookieCrossOrigin: false,
-      cookieDomain: null,
-    },
-    strategy: 'prefix_except_default',
-    types: 'composition',
-    vueI18n: './plugins/i18n.ts',
-    locales: ['en', 'hi', 'as']
-  },
-  
-  // Color mode configuration
+
+  routeRules: legacyLocaleRedirects,
+
   colorMode: {
-    preference: 'dark',
-    fallback: 'dark',
+    preference: 'light',
+    fallback: 'light',
     classSuffix: '',
   },
-  
-  // PostCSS configuration
+
   postcss: {
     plugins: {
       tailwindcss: {},
