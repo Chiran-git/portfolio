@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useHead } from '#imports';
 import PageHeader from '@/components/PageHeader.vue';
+import TechWatermarkField from '@/components/TechWatermarkField.vue';
 
 useHead({
   title: 'Education - Chiranjeeb Gogoi'
@@ -45,10 +46,12 @@ const educations = [
       eyebrow="Academic arc"
       action-word="TRAIN!"
       description="A strong educational foundation combined with practical experience shaped the technical expertise behind every project."
+      :watermarks="['book', 'code', 'git']"
     />
 
     <section class="section relative overflow-hidden bg-paper transition-colors duration-300">
       <div class="pointer-events-none absolute inset-0 aurora-bg opacity-70"></div>
+      <TechWatermarkField :icons="['book', 'code', 'database']" compact />
       <span class="pointer-events-none absolute right-[12%] top-16 animate-sparkle font-display text-4xl text-anime-cyan">✦</span>
       <div class="container relative">
         <div v-scroll-reveal class="mx-auto max-w-3xl text-center">
@@ -91,6 +94,7 @@ const educations = [
 
     <section class="relative overflow-hidden border-y-[3px] border-ink bg-panel py-16 transition-colors duration-300 md:py-20">
       <div class="pointer-events-none absolute inset-0 starscape-bg opacity-20"></div>
+      <TechWatermarkField :icons="['git', 'testing', 'performance']" compact />
       <div class="pointer-events-none absolute -left-20 bottom-0 h-64 w-64 rounded-full bg-anime-pink/20 blur-3xl"></div>
       <div class="container relative">
         <div v-scroll-reveal class="speech-bubble mx-auto max-w-4xl p-6 text-center md:p-8">
@@ -107,6 +111,7 @@ const educations = [
 
     <section class="relative overflow-hidden bg-paper py-16 transition-colors duration-300 md:py-20">
       <div class="pointer-events-none absolute inset-0 aurora-bg opacity-70"></div>
+      <TechWatermarkField :icons="['code', 'mobile', 'cloud']" compact />
       <div class="container relative text-center" v-scroll-reveal>
         <span class="anime-kicker tilt-sticker">Next episode</span>
         <h2 class="anime-title mx-auto mt-5 max-w-3xl text-3xl sm:text-4xl md:text-6xl">Want to see my work?</h2>

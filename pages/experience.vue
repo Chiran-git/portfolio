@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useHead } from '#imports';
 import PageHeader from '@/components/PageHeader.vue';
+import TechWatermarkField from '@/components/TechWatermarkField.vue';
 
 useHead({
   title: 'Experience - Chiranjeeb Gogoi'
@@ -111,10 +112,12 @@ const experiences = [
       eyebrow="The journey so far"
       action-word="BATTLE!"
       description="With over 9 years of experience across aviation, agri-tech, and enterprise communication, I have worked with global teams and modern full-stack technologies. This is the professional arc so far."
+      :watermarks="['spring', 'cloud', 'git']"
     />
 
     <section class="section relative overflow-hidden bg-paper transition-colors duration-300">
       <div class="pointer-events-none absolute inset-0 aurora-bg opacity-75"></div>
+      <TechWatermarkField :icons="['react', 'vue', 'laravel', 'database', 'cloud']" />
       <div class="container relative">
         <div v-scroll-reveal class="speech-bubble mx-auto max-w-5xl p-6 md:p-8">
           <span class="anime-kicker">Professional summary</span>
@@ -206,6 +209,7 @@ const experiences = [
 
     <section class="relative overflow-hidden border-t-[3px] border-ink bg-panel py-16 transition-colors duration-300 md:py-20">
       <div class="pointer-events-none absolute inset-0 motionlines-bg opacity-10"></div>
+      <TechWatermarkField :icons="['chat', 'code', 'git']" compact />
       <div class="pointer-events-none absolute -right-24 top-0 h-64 w-64 rounded-full bg-anime-violet/20 blur-3xl"></div>
       <div class="container relative text-center" v-scroll-reveal>
         <span class="anime-kicker tilt-sticker">Flashback complete</span>

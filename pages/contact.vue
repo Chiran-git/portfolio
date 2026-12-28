@@ -2,6 +2,7 @@
 import { ref } from 'vue';
 import { useHead } from '#imports';
 import PageHeader from '@/components/PageHeader.vue';
+import TechWatermarkField from '@/components/TechWatermarkField.vue';
 
 useHead({
   title: 'Contact - Chiranjeeb Gogoi'
@@ -65,10 +66,12 @@ const submitForm = async (event: Event) => {
       eyebrow="Team-up request"
       action-word="HELLO!"
       description="I am always interested in hearing about new projects, difficult technical puzzles, collaborations, and opportunities. Send a message and start the next episode."
+      :watermarks="['chat', 'api', 'cloud']"
     />
 
     <section class="section relative overflow-hidden bg-paper transition-colors duration-300">
       <div class="pointer-events-none absolute inset-0 aurora-bg opacity-75"></div>
+      <TechWatermarkField :icons="['chat', 'api', 'mobile', 'cloud', 'git']" />
       <span class="pointer-events-none absolute right-[10%] top-16 animate-sparkle font-display text-4xl text-anime-cyan">✦</span>
       <div class="container relative">
         <div class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.85fr_1.15fr]">
