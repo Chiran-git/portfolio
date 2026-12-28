@@ -55,19 +55,6 @@
         font-weight: 800;
         text-decoration: none;
       }
-
-      .netlify-honeypot {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        padding: 0;
-        margin: -1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-        clip-path: inset(50%);
-        white-space: nowrap;
-        border: 0;
-      }
     </style>
   </head>
   <body>
@@ -76,20 +63,5 @@
       <p>Thank you for reaching out. I will get back to you as soon as possible.</p>
       <a href="/contact">Back to contact</a>
     </main>
-
-    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
-      <input type="hidden" name="form-name" value="contact" />
-      <input type="hidden" name="subject" value="Portfolio contact from %{formName} (%{submissionId})" />
-      <p class="netlify-honeypot" aria-hidden="true">
-        <label>
-          Don’t fill this out if you’re human:
-          <input name="bot-field" type="text" tabindex="-1" autocomplete="off" />
-        </label>
-      </p>
-      <input type="text" name="name" />
-      <input type="email" name="email" />
-      <input type="text" name="topic" />
-      <textarea name="message"></textarea>
-    </form>
   </body>
 </html>
