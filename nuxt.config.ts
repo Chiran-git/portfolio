@@ -59,7 +59,8 @@ export default defineNuxtConfig({
 
   routeRules: {
     ...legacyLocaleRedirects,
-    '/contact': { prerender: true }
+    '/contact': { prerender: true },
+    '/contact-success': { prerender: true }
   },
 
   colorMode: {
